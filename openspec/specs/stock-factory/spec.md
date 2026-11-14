@@ -1,7 +1,10 @@
 # stock-factory Specification
 
 ## Purpose
-TBD - created by archiving change implement-stock-domain-model. Update Purpose after archive.
+Defines `StockFactory`, the single authorised path for turning raw external input into a
+`Stock` aggregate. The factory normalises casing and whitespace, validates the ticker and
+exchange, and raises domain errors instead of returning partially formed objects. Direct
+construction is reserved for internal code that already holds validated value objects.
 ## Requirements
 ### Requirement: StockFactory normalises and validates raw input before constructing a Stock
 
@@ -22,8 +25,8 @@ objects from external or user-supplied input.
 - **WHEN** `StockFactory.create()` is called with `ticker="SB-IN"`
 - **THEN** an `InvalidTickerError` is raised with a descriptive message
 
-#### Scenario: Factory rejects a ticker that exceeds 5 characters
-- **WHEN** `StockFactory.create()` is called with `ticker="TOOLONG"`
+#### Scenario: Factory rejects a ticker that exceeds 10 characters
+- **WHEN** `StockFactory.create()` is called with `ticker="TOOLONGERTICKER"`
 - **THEN** an `InvalidTickerError` is raised
 
 #### Scenario: Factory rejects an empty ticker

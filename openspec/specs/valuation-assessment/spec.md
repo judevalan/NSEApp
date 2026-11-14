@@ -1,7 +1,11 @@
 # valuation-assessment Specification
 
 ## Purpose
-TBD - created by archiving change implement-valuation-context. Update Purpose after archive.
+Defines the `ValuationAssessment` produced by the valuation context: the final score
+(undervalued, fairly valued, overvalued), the evidence and reasons behind it, confidence and
+data coverage, plus the intrinsic-value and assumption detail. The assessment is the stable
+output contract between the valuation domain and the API layer, so a change to its fields is
+a cross-context change.
 ## Requirements
 
 ### Requirement: ValuationScore enum represents three assessment outcomes

@@ -1,7 +1,10 @@
 # stock-repository Specification
 
 ## Purpose
-TBD - created by archiving change implement-stock-domain-model. Update Purpose after archive.
+Defines the storage-neutral `StockRepository` contract used by the stock context. Callers
+depend on `find_by_ticker`, `find_all`, `exists`, `save`, `delete`, and `clear` rather than
+any concrete backend, so the live Yahoo Finance adapter, in-memory fakes, and future
+persistence adapters are interchangeable.
 ## Requirements
 ### Requirement: StockRepository defines an abstract interface for stock data access
 

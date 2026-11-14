@@ -1,12 +1,16 @@
 # stock-aggregate Specification
 
 ## Purpose
-TBD - created by archiving change implement-stock-domain-model. Update Purpose after archive.
+Defines the `Stock` aggregate and the identity value objects for the stock context. A `Stock`
+is identified by a `StockId` built from a validated `Ticker` and `Exchange`, carries company
+metadata (name, sector, market capitalisation), and enforces immutability and value equality.
+Ticker validation accepts 1-10 uppercase alphanumeric characters, covering short symbols such
+as `TCS` and longer ones such as `HDFCBANK`.
 ## Requirements
 ### Requirement: Ticker value object is immutable and validated
 
 The system SHALL provide a `Ticker` value object that is immutable, compares by value, and
-validates that the symbol is uppercase alphanumeric between 1 and 5 characters on construction.
+validates that the symbol is uppercase alphanumeric between 1 and 10 characters on construction.
 
 #### Scenario: Valid ticker is accepted
 - **WHEN** a `Ticker` is constructed with a valid uppercase alphanumeric symbol (e.g. `"SBIN"`)
@@ -16,9 +20,9 @@ validates that the symbol is uppercase alphanumeric between 1 and 5 characters o
 - **WHEN** a `Ticker` is constructed with a lowercase symbol (e.g. `"sbin"`)
 - **THEN** a `ValueError` is raised with a message indicating the ticker must be uppercase alphanumeric
 
-#### Scenario: Ticker exceeding 5 characters is rejected
-- **WHEN** a `Ticker` is constructed with a symbol longer than 5 characters (e.g. `"TOOLONG"`)
-- **THEN** a `ValueError` is raised with a message indicating the maximum ticker length is 5
+#### Scenario: Ticker exceeding 10 characters is rejected
+- **WHEN** a `Ticker` is constructed with a symbol longer than 10 characters (e.g. `"TOOLONGERTICKER"`)
+- **THEN** a `ValueError` is raised with a message indicating the maximum ticker length is 10
 
 #### Scenario: Empty ticker is rejected
 - **WHEN** a `Ticker` is constructed with an empty string `""`
