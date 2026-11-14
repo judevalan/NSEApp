@@ -99,13 +99,25 @@ The NSEApp was operating in demo-only mode with hardcoded static data. Users nee
 - **Ticker symbol changes**: NSE ticker format assumptions may need updates
 
 ## Success Criteria
-- [ ] LiveStockRepository fetches real-time stock data from Yahoo Finance
-- [ ] LiveMetricsRepository fetches real-time metrics with automatic .NS suffix
-- [ ] Dual-mode architecture switches correctly via NSEAPP_MODE
-- [ ] GET /api/stocks/{ticker} returns complete StockResponse with live data
-- [ ] GET /api/tickers returns 22 popular NSE stocks
-- [ ] GET /api/tickers/search?q=SB returns correct matches
-- [ ] Demo mode works without external dependencies
-- [ ] Ticker validation accepts 1-10 characters
-- [ ] Error handling returns 404 for unknown tickers, 503 for service errors
-- [ ] All integration tests pass (demo and live modes)
+- [x] LiveStockRepository fetches real-time stock data from Yahoo Finance
+- [x] LiveMetricsRepository fetches real-time metrics with automatic .NS suffix
+- [x] Dual-mode architecture switches correctly via NSEAPP_MODE
+- [x] GET /api/stocks/{ticker} returns complete StockResponse with live data
+- [x] GET /api/tickers returns 22 popular NSE stocks
+- [x] GET /api/tickers/search?q=SB returns correct matches
+- [x] Demo mode works without external dependencies
+- [x] Ticker validation accepts 1-10 characters
+- [x] Error handling returns 404 for unknown tickers, 503 for service errors
+- [x] All integration tests pass (demo and live modes)
+
+## Archive Note (2026-11-14)
+
+The implementation shipped long before this change was closed. At archive time
+the task list was re-audited against the code: 29 of 39 checkboxes are complete,
+and the 10 genuinely open items were moved to
+`openspec/changes/harden-live-data-pipeline/`.
+
+The delta specs under `specs/` were merged into the main specs on 2026-10-10 and
+are now superseded. This change is archived with `--skip-specs`; the main specs
+are intentionally left untouched to avoid duplicate requirements.
+
