@@ -1,0 +1,56 @@
+# NSEApp docker build context exclusions.
+# Reference: openspec/changes/deploy-webapp/specs/backend-containerization/spec.md
+
+# VCS / CI
+.git
+.github
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Tests / coverage
+tests/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+pytest_output.txt
+test_output.txt
+test_results.txt
+
+# Logs
+*.log
+app.log
+app_err.log
+web.log
+
+# Node (the frontend-build stage installs its own copy)
+node_modules/
+workspace/frontend/node_modules/
+workspace/frontend/dist/
+
+# Docs / openspec (not needed at runtime)
+openspec/
+*.md
+!README.md
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+nul

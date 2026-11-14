@@ -1,0 +1,107 @@
+# NSEApp local, production-like stack.
+#
+#   docker compose up --build          # api + web + mongo + redis
+#   docker compose --profile influx up # ...plus InfluxDB
+#   docker compose down                # stop (data volumes are kept)
+#   docker compose down -v             # stop and DELETE stored data
+#
+# Start order is health-gated (no fixed sleeps). Configuration comes from the
+# environment contract; copy .env.example to .env to override the defaults below.
+#
+# Reference: openspec/changes/deploy-webapp/specs/local-stack-orchestration/spec.md
+
+services:
+  api:
+    build:
+      context: .
+      target: api
+    image: nseapp-api:local
+    environment:
+      NSEAPP_MODE: ${NSEAPP_MODE:-live}
+      HOST: 0.0.0.0
+      PORT: ${PORT:-8000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      INFLUXDB_URL: ${INFLUXDB_URL:-}
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-}
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN:-}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-300}
+      METRICS_POLLING_INTERVAL_MINUTES: ${METRICS_POLLING_INTERVAL_MINUTES:-15}
+      READINESS_REQUIRED_DEPS: ${READINESS_REQUIRED_DEPS:-}
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+      GIT_COMMIT: ${GIT_COMMIT:-}
+      BUILD_TIME: ${BUILD_TIME:-}
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    image: nseapp-web:local
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # Optional: enable with `docker compose --profile influx up`
+  influxdb:
+    image: influxdb:2.7
+    profiles: ["influx"]
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_USERNAME:-nseapp}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_PASSWORD:-nseapp-password}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG:-nseapp}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET:-metrics}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN:-nseapp-token}
+    ports:
+      - "8086:8086"
+    volumes:
+      - influx_data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  redis_data:
+  influx_data:

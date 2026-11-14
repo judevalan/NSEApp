@@ -1,0 +1,157 @@
+graph TD
+  subgraph api_layer["api-layer"]
+    src_api___init___py["__init__.py"]
+    src_api_demo_data_py["demo_data.py"]
+    src_api_dependencies_py["dependencies.py"]
+    src_api_health_py["health.py"]
+    src_api_models_py["models.py"]
+    src_api_routes_py["routes.py"]
+    src_api_stock_query_service_py["stock_query_service.py"]
+    src_api_ticker_catalog_py["ticker_catalog.py"]
+    src_api_ticker_seed_py["ticker_seed.py"]
+  end
+  subgraph core["core"]
+    src___init___py["__init__.py"]
+  end
+  subgraph domain_news["domain-news"]
+    src_news_context_domain___init___py["__init__.py"]
+    src_news_context_domain_exceptions_py["exceptions.py"]
+    src_news_context_domain_news_article_py["news_article.py"]
+    src_news_context_domain_sentiment_py["sentiment.py"]
+  end
+  subgraph domain_stock["domain-stock"]
+    src_stock_context_domain___init___py["__init__.py"]
+    src_stock_context_domain_exceptions_py["exceptions.py"]
+    src_stock_context_domain_exchange_py["exchange.py"]
+    src_stock_context_domain_services_py["services.py"]
+    src_stock_context_domain_stock_py["stock.py"]
+    src_stock_context_domain_stock_id_py["stock_id.py"]
+    src_stock_context_domain_ticker_py["ticker.py"]
+  end
+  subgraph domain_valuation["domain-valuation"]
+    src_valuation_context_domain___init___py["__init__.py"]
+    src_valuation_context_domain_composite_py["composite.py"]
+    src_valuation_context_domain_exceptions_py["exceptions.py"]
+    src_valuation_context_domain_financial_metrics_py["financial_metrics.py"]
+    src_valuation_context_domain_frozen_py["frozen.py"]
+    src_valuation_context_domain_growth_py["growth.py"]
+    src_valuation_context_domain_intrinsic_value_py["intrinsic_value.py"]
+    src_valuation_context_domain_market_environment_py["market_environment.py"]
+    src_valuation_context_domain_metrics_py["metrics.py"]
+    src_valuation_context_domain_peer_group_py["peer_group.py"]
+    src_valuation_context_domain_sector_profile_py["sector_profile.py"]
+    src_valuation_context_domain_signals_py["signals.py"]
+    src_valuation_context_domain_valuation_assessment_py["valuation_assessment.py"]
+    src_valuation_context_domain_valuation_reason_py["valuation_reason.py"]
+    src_valuation_context_domain_valuation_request_py["valuation_request.py"]
+    src_valuation_context_domain_valuation_score_py["valuation_score.py"]
+    src_valuation_context_domain_valuation_strategy_py["valuation_strategy.py"]
+    src_valuation_context_domain_weighting_py["weighting.py"]
+  end
+  subgraph infrastructure["infrastructure"]
+    src_catalog___init___py["__init__.py"]
+    src_catalog_ticker_seed_py["ticker_seed.py"]
+    src_clients___init___py["__init__.py"]
+    src_clients_yahoo_finance_py["yahoo_finance.py"]
+  end
+  subgraph news_context["news-context"]
+    src_news_context___init___py["__init__.py"]
+    src_news_context_background_job_py["background_job.py"]
+    src_news_context_infrastructure___init___py["__init__.py"]
+    src_news_context_infrastructure_fake_repository_py["fake_repository.py"]
+    src_news_context_infrastructure_mongo_repository_py["mongo_repository.py"]
+    src_news_context_infrastructure_yahoo_finance_news_adapter_py["yahoo_finance_news_adapter.py"]
+    src_news_context_infrastructure_yahoo_finance_repository_py["yahoo_finance_repository.py"]
+    src_news_context_repository_py["repository.py"]
+    src_news_context_service_py["service.py"]
+  end
+  subgraph stock_context["stock-context"]
+    src_stock_context___init___py["__init__.py"]
+    src_stock_context_factory_py["factory.py"]
+    src_stock_context_infrastructure___init___py["__init__.py"]
+    src_stock_context_infrastructure_fake_repository_py["fake_repository.py"]
+    src_stock_context_infrastructure_live_repository_py["live_repository.py"]
+    src_stock_context_repository_py["repository.py"]
+    src_stock_context_seed_data_py["seed_data.py"]
+  end
+  subgraph valuation_context["valuation-context"]
+    src_valuation_context___init___py["__init__.py"]
+    src_valuation_context_background_job_py["background_job.py"]
+    src_valuation_context_infrastructure___init___py["__init__.py"]
+    src_valuation_context_infrastructure_caching_repository_py["caching_repository.py"]
+    src_valuation_context_infrastructure_influxdb_repository_py["influxdb_repository.py"]
+    src_valuation_context_infrastructure_live_metrics_repository_py["live_metrics_repository.py"]
+    src_valuation_context_infrastructure_market_environment_provider_py["market_environment_provider.py"]
+    src_valuation_context_infrastructure_peer_group_resolver_py["peer_group_resolver.py"]
+    src_valuation_context_infrastructure_peer_industries_py["peer_industries.py"]
+    src_valuation_context_infrastructure_sector_profile_registry_py["sector_profile_registry.py"]
+    src_valuation_context_repository_py["repository.py"]
+    src_valuation_context_service_py["service.py"]
+  end
+  src_api_dependencies_py -->|stock.repository| src_stock_context_repository_py
+  src_api_dependencies_py -->|valuation.repository| src_valuation_context_repository_py
+  src_api_dependencies_py -->|valuation.domain.composite| src_valuation_context_domain_composite_py
+  src_api_dependencies_py -->|valuation.domain.valuation_strategy| src_valuation_context_domain_valuation_strategy_py
+  src_api_dependencies_py -->|valuation.infrastructure.market_environment_provider| src_valuation_context_infrastructure_market_environment_provider_py
+  src_api_dependencies_py -->|valuation.infrastructure.peer_group_resolver| src_valuation_context_infrastructure_peer_group_resolver_py
+  src_api_dependencies_py -->|valuation.infrastructure.sector_profile_registry| src_valuation_context_infrastructure_sector_profile_registry_py
+  src_api_dependencies_py -->|valuation.service| src_valuation_context_service_py
+  src_api_dependencies_py -->|news.repository| src_news_context_repository_py
+  src_api_dependencies_py -->|news.infrastructure.fake_repository| src_news_context_infrastructure_fake_repository_py
+  src_api_dependencies_py -->|api.stock_query_service| src_api_stock_query_service_py
+  src_api_dependencies_py -->|news.infrastructure.yahoo_finance_repository| src_news_context_infrastructure_yahoo_finance_repository_py
+  src_api_dependencies_py -->|stock.infrastructure.fake_repository| src_stock_context_infrastructure_fake_repository_py
+  src_api_dependencies_py -->|stock.domain| src_stock_context_domain___init___py
+  src_api_dependencies_py -->|stock.infrastructure.live_repository| src_stock_context_infrastructure_live_repository_py
+  src_api_dependencies_py -->|valuation.domain.metrics| src_valuation_context_domain_metrics_py
+  src_api_dependencies_py -->|valuation.domain.financial_metrics| src_valuation_context_domain_financial_metrics_py
+  src_api_dependencies_py -->|valuation.infrastructure.live_metrics_repository| src_valuation_context_infrastructure_live_metrics_repository_py
+  src_api_health_py -->|api.models| src_api_models_py
+  src_api_routes_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_api_routes_py -->|stock.domain.exchange| src_stock_context_domain_exchange_py
+  src_api_routes_py -->|api.stock_query_service| src_api_stock_query_service_py
+  src_api_routes_py -->|api.models| src_api_models_py
+  src_api_routes_py -->|api.dependencies| src_api_dependencies_py
+  src_api_routes_py -->|api.health| src_api_health_py
+  src_api_routes_py -->|api.ticker_catalog| src_api_ticker_catalog_py
+  src_api_stock_query_service_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_api_stock_query_service_py -->|stock.domain.exchange| src_stock_context_domain_exchange_py
+  src_api_stock_query_service_py -->|stock.repository| src_stock_context_repository_py
+  src_api_stock_query_service_py -->|valuation.domain.peer_group| src_valuation_context_domain_peer_group_py
+  src_api_stock_query_service_py -->|valuation.domain.valuation_request| src_valuation_context_domain_valuation_request_py
+  src_api_stock_query_service_py -->|valuation.service| src_valuation_context_service_py
+  src_api_stock_query_service_py -->|news.repository| src_news_context_repository_py
+  src_api_ticker_seed_py -->|catalog.ticker_seed| src_catalog_ticker_seed_py
+  src_clients_yahoo_finance_py -->|valuation.domain.financial_metrics| src_valuation_context_domain_financial_metrics_py
+  src_clients_yahoo_finance_py -->|valuation.domain.metrics| src_valuation_context_domain_metrics_py
+  src_news_context_background_job_py -->|news.service| src_news_context_service_py
+  src_news_context_domain_news_article_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_news_context_infrastructure_fake_repository_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_news_context_infrastructure_mongo_repository_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_news_context_infrastructure_mongo_repository_py -->|news.domain| src_news_context_domain___init___py
+  src_news_context_infrastructure_mongo_repository_py -->|news.repository| src_news_context_repository_py
+  src_news_context_infrastructure_yahoo_finance_repository_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_news_context_infrastructure_yahoo_finance_repository_py -->|news.domain.news_article| src_news_context_domain_news_article_py
+  src_news_context_infrastructure_yahoo_finance_repository_py -->|news.infrastructure.yahoo_finance_news_adapter| src_news_context_infrastructure_yahoo_finance_news_adapter_py
+  src_news_context_infrastructure_yahoo_finance_repository_py -->|news.repository| src_news_context_repository_py
+  src_news_context_repository_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_news_context_service_py -->|stock.domain.ticker| src_stock_context_domain_ticker_py
+  src_news_context_service_py -->|news.domain| src_news_context_domain___init___py
+  src_news_context_service_py -->|news.domain.exceptions| src_news_context_domain_exceptions_py
+  src_news_context_service_py -->|news.infrastructure.yahoo_finance_news_adapter| src_news_context_infrastructure_yahoo_finance_news_adapter_py
+  src_news_context_service_py -->|news.repository| src_news_context_repository_py
+  src_stock_context_domain_services_py -->|stock.repository| src_stock_context_repository_py
+  src_stock_context_infrastructure_live_repository_py -->|catalog.ticker_seed| src_catalog_ticker_seed_py
+  src_stock_context_infrastructure_live_repository_py -->|clients.yahoo_finance| src_clients_yahoo_finance_py
+  src_valuation_context_background_job_py -->|clients.yahoo_finance| src_clients_yahoo_finance_py
+  src_valuation_context_background_job_py -->|valuation.domain.exceptions| src_valuation_context_domain_exceptions_py
+  src_valuation_context_background_job_py -->|valuation.domain.financial_metrics| src_valuation_context_domain_financial_metrics_py
+  src_valuation_context_background_job_py -->|valuation.repository| src_valuation_context_repository_py
+  src_valuation_context_infrastructure_live_metrics_repository_py -->|clients.yahoo_finance| src_clients_yahoo_finance_py
+  src_valuation_context_infrastructure_market_environment_provider_py -->|valuation.domain.market_environment| src_valuation_context_domain_market_environment_py
+  src_valuation_context_infrastructure_peer_group_resolver_py -->|catalog.ticker_seed| src_catalog_ticker_seed_py
+  src_valuation_context_infrastructure_peer_group_resolver_py -->|valuation.domain.peer_group| src_valuation_context_domain_peer_group_py
+  src_valuation_context_infrastructure_peer_group_resolver_py -->|valuation.infrastructure.peer_industries| src_valuation_context_infrastructure_peer_industries_py
+  src_valuation_context_infrastructure_peer_group_resolver_py -->|valuation.infrastructure.sector_profile_registry| src_valuation_context_infrastructure_sector_profile_registry_py
+  src_valuation_context_infrastructure_peer_group_resolver_py -->|clients.yahoo_finance| src_clients_yahoo_finance_py
+  src_valuation_context_infrastructure_sector_profile_registry_py -->|valuation.domain.sector_profile| src_valuation_context_domain_sector_profile_py

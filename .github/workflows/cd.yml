@@ -1,0 +1,87 @@
+name: CD
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAMESPACE: ${{ github.repository }}
+
+jobs:
+  publish:
+    name: Publish images to GHCR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image metadata (api)
+        id: meta-api
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ env.IMAGE_NAMESPACE }}-api
+          tags: |
+            type=ref,event=tag
+            type=sha
+            type=raw,value=latest
+      - name: Build and push api image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: api
+          push: true
+          tags: ${{ steps.meta-api.outputs.tags }}
+          labels: ${{ steps.meta-api.outputs.labels }}
+          build-args: |
+            APP_VERSION=${{ github.ref_name }}
+            GIT_COMMIT=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Image metadata (web)
+        id: meta-web
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ env.IMAGE_NAMESPACE }}-web
+          tags: |
+            type=ref,event=tag
+            type=sha
+            type=raw,value=latest
+      - name: Build and push web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: web
+          push: true
+          tags: ${{ steps.meta-web.outputs.tags }}
+          labels: ${{ steps.meta-web.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy (Docker-capable host)
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deployment instructions
+        run: |
+          echo "Images published to ghcr.io/${IMAGE_NAMESPACE}-api and -web."
+          echo "Configure the production host with these environment variables:"
+          echo "  NSEAPP_MODE, CORS_ALLOWED_ORIGINS, PUBLIC_BASE_URL"
+          echo "  MONGODB_URI, REDIS_URL, INFLUXDB_URL, INFLUXDB_TOKEN"
+          echo "Then run:"
+          echo "  HOST=0.0.0.0 PORT=\$PORT uvicorn main:app"
+          echo "Wire your host's deploy command here (SSH/registry pull/compose)."

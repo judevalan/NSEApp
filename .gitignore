@@ -1,0 +1,49 @@
+# ── Secrets ────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.Python
+build/
+dist/
+*.egg
+
+# ── Test / coverage ────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+pytest_output.txt
+test_output.txt
+test_results.txt
+
+# ── Logs ───────────────────────────────────────────────────────────
+*.log
+app.log
+app_err.log
+web.log
+
+# ── Node / frontend ────────────────────────────────────────────────
+node_modules/
+workspace/frontend/dist/
+workspace/frontend/.vite/
+npm-debug.log*
+
+# ── OS / editors ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+nul
+
+# ── Docker ─────────────────────────────────────────────────────────
+.dockerignore.local

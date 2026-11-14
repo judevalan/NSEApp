@@ -1,0 +1,1877 @@
+{
+  "root": "D:\\Jude\\Codex\\NSEApp",
+  "generated_by": "tools/gen_graph.py",
+  "counts": {
+    "files": 71,
+    "test_files": 55,
+    "nodes": 81,
+    "edges": 80
+  },
+  "nodes": [
+    {
+      "id": "src/__init__.py",
+      "label": "__init__.py",
+      "module": "src",
+      "type": "file",
+      "category": "core",
+      "classes": [],
+      "functions": [],
+      "path": "src/__init__.py"
+    },
+    {
+      "id": "src/api/__init__.py",
+      "label": "__init__.py",
+      "module": "src.api",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [],
+      "functions": [],
+      "path": "src/api/__init__.py"
+    },
+    {
+      "id": "src/api/demo_data.py",
+      "label": "demo_data.py",
+      "module": "src.api.demo_data",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [],
+      "functions": [],
+      "path": "src/api/demo_data.py"
+    },
+    {
+      "id": "src/api/dependencies.py",
+      "label": "dependencies.py",
+      "module": "src.api.dependencies",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [],
+      "functions": [
+        "get_stock_repository",
+        "get_metrics_repository",
+        "get_profile_registry",
+        "get_valuation_strategy",
+        "get_peer_group_resolver",
+        "get_market_environment_provider",
+        "get_valuation_service",
+        "get_news_repository",
+        "get_stock_query_service"
+      ],
+      "path": "src/api/dependencies.py"
+    },
+    {
+      "id": "src/api/health.py",
+      "label": "health.py",
+      "module": "src.api.health",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [],
+      "functions": [
+        "check_mongodb",
+        "check_influxdb",
+        "check_redis",
+        "check_yahoo_finance",
+        "health"
+      ],
+      "path": "src/api/health.py"
+    },
+    {
+      "id": "src/api/models.py",
+      "label": "models.py",
+      "module": "src.api.models",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [
+        "StockData",
+        "MetricsData",
+        "ContributionModel",
+        "PeerPercentileModel",
+        "DcfAssumptionsModel",
+        "ValuationData",
+        "NewsArticle",
+        "DataFreshness",
+        "StockResponse",
+        "TickerSuggestion",
+        "TickerListResponse",
+        "DependencyStatus",
+        "HealthResponse"
+      ],
+      "functions": [],
+      "path": "src/api/models.py"
+    },
+    {
+      "id": "src/api/routes.py",
+      "label": "routes.py",
+      "module": "src.api.routes",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [],
+      "functions": [
+        "get_ticker_catalog",
+        "get_stock",
+        "search_tickers",
+        "list_tickers",
+        "get_health"
+      ],
+      "path": "src/api/routes.py"
+    },
+    {
+      "id": "src/api/stock_query_service.py",
+      "label": "stock_query_service.py",
+      "module": "src.api.stock_query_service",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [
+        "StockNotFoundError",
+        "DegradedServiceError",
+        "StockQueryResult",
+        "StockQueryService"
+      ],
+      "functions": [
+        "query",
+        "get_stock"
+      ],
+      "path": "src/api/stock_query_service.py"
+    },
+    {
+      "id": "src/api/ticker_catalog.py",
+      "label": "ticker_catalog.py",
+      "module": "src.api.ticker_catalog",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [
+        "SearchResult",
+        "TickerCatalog"
+      ],
+      "functions": [
+        "search",
+        "list_all",
+        "seed_if_empty",
+        "ensure_indexes",
+        "score"
+      ],
+      "path": "src/api/ticker_catalog.py"
+    },
+    {
+      "id": "src/api/ticker_seed.py",
+      "label": "ticker_seed.py",
+      "module": "src.api.ticker_seed",
+      "type": "file",
+      "category": "api-layer",
+      "classes": [],
+      "functions": [],
+      "path": "src/api/ticker_seed.py"
+    },
+    {
+      "id": "src/catalog/__init__.py",
+      "label": "__init__.py",
+      "module": "src.catalog",
+      "type": "file",
+      "category": "infrastructure",
+      "classes": [],
+      "functions": [],
+      "path": "src/catalog/__init__.py"
+    },
+    {
+      "id": "src/catalog/ticker_seed.py",
+      "label": "ticker_seed.py",
+      "module": "src.catalog.ticker_seed",
+      "type": "file",
+      "category": "infrastructure",
+      "classes": [],
+      "functions": [],
+      "path": "src/catalog/ticker_seed.py"
+    },
+    {
+      "id": "src/clients/__init__.py",
+      "label": "__init__.py",
+      "module": "src.clients",
+      "type": "file",
+      "category": "infrastructure",
+      "classes": [],
+      "functions": [],
+      "path": "src/clients/__init__.py"
+    },
+    {
+      "id": "src/clients/yahoo_finance.py",
+      "label": "yahoo_finance.py",
+      "module": "src.clients.yahoo_finance",
+      "type": "file",
+      "category": "infrastructure",
+      "classes": [
+        "RawValues",
+        "QuoteResult",
+        "StockInfo",
+        "_CachedResult",
+        "YahooFinanceClient"
+      ],
+      "functions": [
+        "available_fields",
+        "fetch_quote",
+        "fetch_stock_info",
+        "check_health",
+        "clear_cache"
+      ],
+      "path": "src/clients/yahoo_finance.py"
+    },
+    {
+      "id": "src/news_context/__init__.py",
+      "label": "__init__.py",
+      "module": "src.news_context",
+      "type": "file",
+      "category": "news-context",
+      "classes": [],
+      "functions": [],
+      "path": "src/news_context/__init__.py"
+    },
+    {
+      "id": "src/news_context/background_job.py",
+      "label": "background_job.py",
+      "module": "src.news_context.background_job",
+      "type": "file",
+      "category": "news-context",
+      "classes": [
+        "NewsFetcherJob"
+      ],
+      "functions": [
+        "create_scheduler",
+        "last_result",
+        "last_run",
+        "run_count",
+        "interval_minutes",
+        "run",
+        "get_status"
+      ],
+      "path": "src/news_context/background_job.py"
+    },
+    {
+      "id": "src/news_context/domain/__init__.py",
+      "label": "__init__.py",
+      "module": "src.news_context.domain",
+      "type": "file",
+      "category": "domain-news",
+      "classes": [],
+      "functions": [],
+      "path": "src/news_context/domain/__init__.py"
+    },
+    {
+      "id": "src/news_context/domain/exceptions.py",
+      "label": "exceptions.py",
+      "module": "src.news_context.domain.exceptions",
+      "type": "file",
+      "category": "domain-news",
+      "classes": [
+        "NewsContextError",
+        "NewsFetchError",
+        "NewsValidationError"
+      ],
+      "functions": [],
+      "path": "src/news_context/domain/exceptions.py"
+    },
+    {
+      "id": "src/news_context/domain/news_article.py",
+      "label": "news_article.py",
+      "module": "src.news_context.domain.news_article",
+      "type": "file",
+      "category": "domain-news",
+      "classes": [
+        "NewsArticleError",
+        "InvalidHeadlineError",
+        "InvalidSummaryError",
+        "InvalidPublishedAtError",
+        "InvalidSentimentScoreError",
+        "NewsArticle"
+      ],
+      "functions": [
+        "age_minutes"
+      ],
+      "path": "src/news_context/domain/news_article.py"
+    },
+    {
+      "id": "src/news_context/domain/sentiment.py",
+      "label": "sentiment.py",
+      "module": "src.news_context.domain.sentiment",
+      "type": "file",
+      "category": "domain-news",
+      "classes": [
+        "Sentiment"
+      ],
+      "functions": [
+        "from_score"
+      ],
+      "path": "src/news_context/domain/sentiment.py"
+    },
+    {
+      "id": "src/news_context/infrastructure/__init__.py",
+      "label": "__init__.py",
+      "module": "src.news_context.infrastructure",
+      "type": "file",
+      "category": "news-context",
+      "classes": [],
+      "functions": [],
+      "path": "src/news_context/infrastructure/__init__.py"
+    },
+    {
+      "id": "src/news_context/infrastructure/fake_repository.py",
+      "label": "fake_repository.py",
+      "module": "src.news_context.infrastructure.fake_repository",
+      "type": "file",
+      "category": "news-context",
+      "classes": [
+        "FakeNewsRepository"
+      ],
+      "functions": [
+        "find_by_ticker",
+        "find",
+        "get_news",
+        "save",
+        "exists",
+        "find_by_url",
+        "clear",
+        "count"
+      ],
+      "path": "src/news_context/infrastructure/fake_repository.py"
+    },
+    {
+      "id": "src/news_context/infrastructure/mongo_repository.py",
+      "label": "mongo_repository.py",
+      "module": "src.news_context.infrastructure.mongo_repository",
+      "type": "file",
+      "category": "news-context",
+      "classes": [
+        "MongoNewsRepository"
+      ],
+      "functions": [
+        "find_by_ticker",
+        "save",
+        "exists",
+        "find_by_url"
+      ],
+      "path": "src/news_context/infrastructure/mongo_repository.py"
+    },
+    {
+      "id": "src/news_context/infrastructure/yahoo_finance_news_adapter.py",
+      "label": "yahoo_finance_news_adapter.py",
+      "module": "src.news_context.infrastructure.yahoo_finance_news_adapter",
+      "type": "file",
+      "category": "news-context",
+      "classes": [
+        "YahooFinanceNewsAdapter"
+      ],
+      "functions": [
+        "fetch_news"
+      ],
+      "path": "src/news_context/infrastructure/yahoo_finance_news_adapter.py"
+    },
+    {
+      "id": "src/news_context/infrastructure/yahoo_finance_repository.py",
+      "label": "yahoo_finance_repository.py",
+      "module": "src.news_context.infrastructure.yahoo_finance_repository",
+      "type": "file",
+      "category": "news-context",
+      "classes": [
+        "YahooFinanceNewsRepository"
+      ],
+      "functions": [
+        "find_by_ticker",
+        "find",
+        "get_news",
+        "save",
+        "exists",
+        "find_by_url"
+      ],
+      "path": "src/news_context/infrastructure/yahoo_finance_repository.py"
+    },
+    {
+      "id": "src/news_context/repository.py",
+      "label": "repository.py",
+      "module": "src.news_context.repository",
+      "type": "file",
+      "category": "news-context",
+      "classes": [
+        "NewsRepository"
+      ],
+      "functions": [
+        "find_by_ticker",
+        "save",
+        "exists",
+        "find_by_url"
+      ],
+      "path": "src/news_context/repository.py"
+    },
+    {
+      "id": "src/news_context/service.py",
+      "label": "service.py",
+      "module": "src.news_context.service",
+      "type": "file",
+      "category": "news-context",
+      "classes": [
+        "FetchResult",
+        "BatchFetchResult",
+        "NewsFetcherService"
+      ],
+      "functions": [
+        "success",
+        "duration_seconds",
+        "fetch_for_ticker",
+        "fetch_for_tickers"
+      ],
+      "path": "src/news_context/service.py"
+    },
+    {
+      "id": "src/stock_context/__init__.py",
+      "label": "__init__.py",
+      "module": "src.stock_context",
+      "type": "file",
+      "category": "stock-context",
+      "classes": [],
+      "functions": [],
+      "path": "src/stock_context/__init__.py"
+    },
+    {
+      "id": "src/stock_context/domain/__init__.py",
+      "label": "__init__.py",
+      "module": "src.stock_context.domain",
+      "type": "file",
+      "category": "domain-stock",
+      "classes": [],
+      "functions": [],
+      "path": "src/stock_context/domain/__init__.py"
+    },
+    {
+      "id": "src/stock_context/domain/exceptions.py",
+      "label": "exceptions.py",
+      "module": "src.stock_context.domain.exceptions",
+      "type": "file",
+      "category": "domain-stock",
+      "classes": [
+        "StockDomainError",
+        "InvalidTickerError",
+        "InvalidExchangeError"
+      ],
+      "functions": [],
+      "path": "src/stock_context/domain/exceptions.py"
+    },
+    {
+      "id": "src/stock_context/domain/exchange.py",
+      "label": "exchange.py",
+      "module": "src.stock_context.domain.exchange",
+      "type": "file",
+      "category": "domain-stock",
+      "classes": [
+        "Exchange"
+      ],
+      "functions": [
+        "is_valid"
+      ],
+      "path": "src/stock_context/domain/exchange.py"
+    },
+    {
+      "id": "src/stock_context/domain/services.py",
+      "label": "services.py",
+      "module": "src.stock_context.domain.services",
+      "type": "file",
+      "category": "domain-stock",
+      "classes": [
+        "StockService"
+      ],
+      "functions": [
+        "register_stock",
+        "find_stock",
+        "get_all_stocks",
+        "stock_exists",
+        "find_stocks_by_sector",
+        "get_stocks_by_exchange",
+        "find_stocks_by_market_cap_range",
+        "deregister_stock",
+        "reset_stocks"
+      ],
+      "path": "src/stock_context/domain/services.py"
+    },
+    {
+      "id": "src/stock_context/domain/stock.py",
+      "label": "stock.py",
+      "module": "src.stock_context.domain.stock",
+      "type": "file",
+      "category": "domain-stock",
+      "classes": [
+        "Stock"
+      ],
+      "functions": [
+        "stock_id",
+        "ticker",
+        "exchange",
+        "company_name",
+        "sector",
+        "market_cap",
+        "last_update",
+        "is_metrics_fresh",
+        "mark_metrics_updated",
+        "to_dict"
+      ],
+      "path": "src/stock_context/domain/stock.py"
+    },
+    {
+      "id": "src/stock_context/domain/stock_id.py",
+      "label": "stock_id.py",
+      "module": "src.stock_context.domain.stock_id",
+      "type": "file",
+      "category": "domain-stock",
+      "classes": [
+        "StockId"
+      ],
+      "functions": [
+        "ticker",
+        "exchange",
+        "symbol"
+      ],
+      "path": "src/stock_context/domain/stock_id.py"
+    },
+    {
+      "id": "src/stock_context/domain/ticker.py",
+      "label": "ticker.py",
+      "module": "src.stock_context.domain.ticker",
+      "type": "file",
+      "category": "domain-stock",
+      "classes": [
+        "Ticker"
+      ],
+      "functions": [
+        "symbol",
+        "value"
+      ],
+      "path": "src/stock_context/domain/ticker.py"
+    },
+    {
+      "id": "src/stock_context/factory.py",
+      "label": "factory.py",
+      "module": "src.stock_context.factory",
+      "type": "file",
+      "category": "stock-context",
+      "classes": [
+        "StockFactory"
+      ],
+      "functions": [
+        "create"
+      ],
+      "path": "src/stock_context/factory.py"
+    },
+    {
+      "id": "src/stock_context/infrastructure/__init__.py",
+      "label": "__init__.py",
+      "module": "src.stock_context.infrastructure",
+      "type": "file",
+      "category": "stock-context",
+      "classes": [],
+      "functions": [],
+      "path": "src/stock_context/infrastructure/__init__.py"
+    },
+    {
+      "id": "src/stock_context/infrastructure/fake_repository.py",
+      "label": "fake_repository.py",
+      "module": "src.stock_context.infrastructure.fake_repository",
+      "type": "file",
+      "category": "stock-context",
+      "classes": [
+        "FakeStockRepository"
+      ],
+      "functions": [
+        "find_by_ticker",
+        "find_all",
+        "exists",
+        "save",
+        "delete",
+        "clear"
+      ],
+      "path": "src/stock_context/infrastructure/fake_repository.py"
+    },
+    {
+      "id": "src/stock_context/infrastructure/live_repository.py",
+      "label": "live_repository.py",
+      "module": "src.stock_context.infrastructure.live_repository",
+      "type": "file",
+      "category": "stock-context",
+      "classes": [
+        "LiveStockRepository"
+      ],
+      "functions": [
+        "find_by_ticker",
+        "find_all",
+        "exists",
+        "save",
+        "delete",
+        "clear"
+      ],
+      "path": "src/stock_context/infrastructure/live_repository.py"
+    },
+    {
+      "id": "src/stock_context/repository.py",
+      "label": "repository.py",
+      "module": "src.stock_context.repository",
+      "type": "file",
+      "category": "stock-context",
+      "classes": [
+        "StockRepository"
+      ],
+      "functions": [
+        "find_by_ticker",
+        "find_all",
+        "exists",
+        "save",
+        "delete",
+        "clear"
+      ],
+      "path": "src/stock_context/repository.py"
+    },
+    {
+      "id": "src/stock_context/seed_data.py",
+      "label": "seed_data.py",
+      "module": "src.stock_context.seed_data",
+      "type": "file",
+      "category": "stock-context",
+      "classes": [
+        "SeedStockService"
+      ],
+      "functions": [
+        "main",
+        "seed"
+      ],
+      "path": "src/stock_context/seed_data.py"
+    },
+    {
+      "id": "src/valuation_context/__init__.py",
+      "label": "__init__.py",
+      "module": "src.valuation_context",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [],
+      "functions": [],
+      "path": "src/valuation_context/__init__.py"
+    },
+    {
+      "id": "src/valuation_context/background_job.py",
+      "label": "background_job.py",
+      "module": "src.valuation_context.background_job",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "MetricsPollingResult",
+        "MetricsPollingJob"
+      ],
+      "functions": [
+        "create_scheduler",
+        "last_result",
+        "last_run",
+        "run_count",
+        "interval_minutes",
+        "run",
+        "get_status"
+      ],
+      "path": "src/valuation_context/background_job.py"
+    },
+    {
+      "id": "src/valuation_context/domain/__init__.py",
+      "label": "__init__.py",
+      "module": "src.valuation_context.domain",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [],
+      "functions": [],
+      "path": "src/valuation_context/domain/__init__.py"
+    },
+    {
+      "id": "src/valuation_context/domain/composite.py",
+      "label": "composite.py",
+      "module": "src.valuation_context.domain.composite",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "FundamentalValuationStrategy"
+      ],
+      "functions": [
+        "assess"
+      ],
+      "path": "src/valuation_context/domain/composite.py"
+    },
+    {
+      "id": "src/valuation_context/domain/exceptions.py",
+      "label": "exceptions.py",
+      "module": "src.valuation_context.domain.exceptions",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "ValuationContextError",
+        "MetricsFetchError",
+        "MetricsNotFoundError"
+      ],
+      "functions": [],
+      "path": "src/valuation_context/domain/exceptions.py"
+    },
+    {
+      "id": "src/valuation_context/domain/financial_metrics.py",
+      "label": "financial_metrics.py",
+      "module": "src.valuation_context.domain.financial_metrics",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "MetricTimestamp",
+        "FinancialMetrics"
+      ],
+      "functions": [
+        "value",
+        "is_stale",
+        "ticker_symbol",
+        "pe_ratio",
+        "pb_ratio",
+        "price_to_cash_flow",
+        "eps",
+        "debt",
+        "market_cap",
+        "sector",
+        "industry",
+        "price",
+        "shares_outstanding",
+        "free_cash_flow",
+        "book_value_per_share",
+        "dividend_yield",
+        "beta",
+        "return_on_equity",
+        "profit_margin",
+        "revenue_growth"
+      ],
+      "path": "src/valuation_context/domain/financial_metrics.py"
+    },
+    {
+      "id": "src/valuation_context/domain/frozen.py",
+      "label": "frozen.py",
+      "module": "src.valuation_context.domain.frozen",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "FrozenValue"
+      ],
+      "functions": [
+        "decimal",
+        "rate",
+        "optional_decimal",
+        "read_only",
+        "decimal_weights",
+        "non_empty_text"
+      ],
+      "path": "src/valuation_context/domain/frozen.py"
+    },
+    {
+      "id": "src/valuation_context/domain/growth.py",
+      "label": "growth.py",
+      "module": "src.valuation_context.domain.growth",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "QualityGate",
+        "QualityGateResult",
+        "GrowthAdjustment"
+      ],
+      "functions": [
+        "justified_pe",
+        "implied_internal_growth",
+        "evaluate_quality_gate",
+        "gate",
+        "granted",
+        "reason",
+        "return_on_invested_capital",
+        "weight_averaged_cost_of_capital",
+        "metric_used",
+        "unavailable",
+        "compute",
+        "for_non_positive_earnings",
+        "growth_rate",
+        "cost_of_equity",
+        "payout_ratio",
+        "payout_defaulted",
+        "reinvestment_rate",
+        "implied_growth",
+        "growth_inconsistent",
+        "justified_pe"
+      ],
+      "path": "src/valuation_context/domain/growth.py"
+    },
+    {
+      "id": "src/valuation_context/domain/intrinsic_value.py",
+      "label": "intrinsic_value.py",
+      "module": "src.valuation_context.domain.intrinsic_value",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "DcfResult",
+        "GrahamNumber",
+        "PeerImpliedValue",
+        "MethodContribution",
+        "IntrinsicValue"
+      ],
+      "functions": [
+        "discounted_cash_flow",
+        "graham_number",
+        "peer_implied_value",
+        "upside_pct",
+        "combine_methods",
+        "intrinsic_value",
+        "value_per_share",
+        "low",
+        "high",
+        "free_cash_flow_per_share",
+        "discount_rate",
+        "high_growth_rate",
+        "terminal_growth_rate",
+        "high_growth_years",
+        "is_available",
+        "reason",
+        "value",
+        "eps",
+        "book_value_per_share",
+        "is_available"
+      ],
+      "path": "src/valuation_context/domain/intrinsic_value.py"
+    },
+    {
+      "id": "src/valuation_context/domain/market_environment.py",
+      "label": "market_environment.py",
+      "module": "src.valuation_context.domain.market_environment",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "SourcedValue",
+        "CostOfEquity",
+        "MarketEnvironment"
+      ],
+      "functions": [
+        "value",
+        "as_of",
+        "source",
+        "age_days",
+        "is_stale",
+        "value",
+        "beta",
+        "relevered",
+        "note",
+        "adjusted",
+        "risk_free_rate",
+        "equity_risk_premium",
+        "index_pe",
+        "as_of",
+        "is_stale",
+        "cost_of_equity"
+      ],
+      "path": "src/valuation_context/domain/market_environment.py"
+    },
+    {
+      "id": "src/valuation_context/domain/metrics.py",
+      "label": "metrics.py",
+      "module": "src.valuation_context.domain.metrics",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "_Immutable",
+        "_Money",
+        "_SignedAmount",
+        "_NonNegativeAmount",
+        "_SignedRate",
+        "_NonNegativeRate",
+        "PERatio",
+        "_PositiveRatio",
+        "PBRatio",
+        "PriceToCashFlow",
+        "EPS",
+        "Debt",
+        "MarketCap",
+        "SharePrice",
+        "ShareCount",
+        "FreeCashFlow",
+        "BookValuePerShare",
+        "DividendYield",
+        "Beta",
+        "ReturnOnEquity"
+      ],
+      "functions": [
+        "value",
+        "amount",
+        "currency",
+        "value",
+        "unavailable",
+        "value",
+        "reason",
+        "is_available",
+        "is_undervalued",
+        "is_acceptable",
+        "value",
+        "is_undervalued",
+        "is_acceptable_for_banking",
+        "is_undervalued",
+        "is_highly_undervalued",
+        "is_profitable",
+        "is_zero",
+        "is_low",
+        "is_low_debt",
+        "value"
+      ],
+      "path": "src/valuation_context/domain/metrics.py"
+    },
+    {
+      "id": "src/valuation_context/domain/peer_group.py",
+      "label": "peer_group.py",
+      "module": "src.valuation_context.domain.peer_group",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "Peer",
+        "PeerGroup",
+        "PeerFundamentals"
+      ],
+      "functions": [
+        "ticker_symbol",
+        "sector",
+        "industry",
+        "members",
+        "tickers",
+        "granularity",
+        "subject_ticker",
+        "size",
+        "is_empty",
+        "is_industry_granular",
+        "ticker_symbol",
+        "pe",
+        "pb",
+        "pcf",
+        "dividend_yield",
+        "return_on_equity",
+        "market_cap",
+        "total_debt",
+        "beta",
+        "leverage"
+      ],
+      "path": "src/valuation_context/domain/peer_group.py"
+    },
+    {
+      "id": "src/valuation_context/domain/sector_profile.py",
+      "label": "sector_profile.py",
+      "module": "src.valuation_context.domain.sector_profile",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "BenchmarkMultiple",
+        "SectorValuationProfile"
+      ],
+      "functions": [
+        "median",
+        "p25",
+        "p75",
+        "iqr",
+        "sector",
+        "key",
+        "benchmarks",
+        "benchmark",
+        "expected_growth",
+        "cost_of_equity_adjustment",
+        "signal_weights",
+        "signal_weight",
+        "is_applicable",
+        "method_weights",
+        "method_weight",
+        "leverage_benchmark",
+        "peg_benchmark",
+        "default_payout_ratio",
+        "undervalued_band",
+        "overvalued_band"
+      ],
+      "path": "src/valuation_context/domain/sector_profile.py"
+    },
+    {
+      "id": "src/valuation_context/domain/signals.py",
+      "label": "signals.py",
+      "module": "src.valuation_context.domain.signals",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "SignalDirection",
+        "MultipleSignal",
+        "LeverageSignal",
+        "PegSignal"
+      ],
+      "functions": [
+        "sorted_decimals",
+        "quantile",
+        "population_stddev",
+        "interquartile_range",
+        "percentile_rank",
+        "peer_samples",
+        "name",
+        "value",
+        "peer_median",
+        "peer_p25",
+        "peer_p75",
+        "peer_iqr",
+        "peer_stddev",
+        "sample_size",
+        "higher_is_better",
+        "percentile",
+        "z_score",
+        "score",
+        "direction",
+        "is_available"
+      ],
+      "path": "src/valuation_context/domain/signals.py"
+    },
+    {
+      "id": "src/valuation_context/domain/valuation_assessment.py",
+      "label": "valuation_assessment.py",
+      "module": "src.valuation_context.domain.valuation_assessment",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "PeerPercentile",
+        "DcfAssumptions",
+        "ValuationAssessment"
+      ],
+      "functions": [
+        "percentile",
+        "sample_size",
+        "absent",
+        "discount_rate",
+        "high_growth_rate",
+        "terminal_growth_rate",
+        "projection_horizon",
+        "is_available",
+        "reason",
+        "score",
+        "reason",
+        "confidence",
+        "intrinsic_value",
+        "intrinsic_low",
+        "intrinsic_high",
+        "upside_pct",
+        "composite_score",
+        "contributions",
+        "method_weights",
+        "peer_percentiles"
+      ],
+      "path": "src/valuation_context/domain/valuation_assessment.py"
+    },
+    {
+      "id": "src/valuation_context/domain/valuation_reason.py",
+      "label": "valuation_reason.py",
+      "module": "src.valuation_context.domain.valuation_reason",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [],
+      "functions": [
+        "describe_contribution",
+        "build_reason"
+      ],
+      "path": "src/valuation_context/domain/valuation_reason.py"
+    },
+    {
+      "id": "src/valuation_context/domain/valuation_request.py",
+      "label": "valuation_request.py",
+      "module": "src.valuation_context.domain.valuation_request",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "StockProfile",
+        "ValuationRequest"
+      ],
+      "functions": [
+        "ticker_symbol",
+        "sector",
+        "industry",
+        "market_cap",
+        "has_sector",
+        "metrics",
+        "stock_profile",
+        "peer_group",
+        "market_environment",
+        "peer_fundamentals",
+        "has_market_environment",
+        "has_peer_group",
+        "peer_sample"
+      ],
+      "path": "src/valuation_context/domain/valuation_request.py"
+    },
+    {
+      "id": "src/valuation_context/domain/valuation_score.py",
+      "label": "valuation_score.py",
+      "module": "src.valuation_context.domain.valuation_score",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "ValuationScore"
+      ],
+      "functions": [],
+      "path": "src/valuation_context/domain/valuation_score.py"
+    },
+    {
+      "id": "src/valuation_context/domain/valuation_strategy.py",
+      "label": "valuation_strategy.py",
+      "module": "src.valuation_context.domain.valuation_strategy",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "ValuationStrategy"
+      ],
+      "functions": [
+        "assess"
+      ],
+      "path": "src/valuation_context/domain/valuation_strategy.py"
+    },
+    {
+      "id": "src/valuation_context/domain/weighting.py",
+      "label": "weighting.py",
+      "module": "src.valuation_context.domain.weighting",
+      "type": "file",
+      "category": "domain-valuation",
+      "classes": [
+        "Contribution",
+        "Composite",
+        "ScoreBands",
+        "ScoreOutcome"
+      ],
+      "functions": [
+        "weight_signals",
+        "map_to_score",
+        "bands_for",
+        "dispersion_ratio",
+        "confidence",
+        "agreement",
+        "name",
+        "raw_value",
+        "score",
+        "base_weight",
+        "available",
+        "is_available",
+        "effective_weight",
+        "weighted_contribution",
+        "reason",
+        "direction",
+        "score",
+        "contributions",
+        "data_coverage",
+        "is_available"
+      ],
+      "path": "src/valuation_context/domain/weighting.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/__init__.py",
+      "label": "__init__.py",
+      "module": "src.valuation_context.infrastructure",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [],
+      "functions": [],
+      "path": "src/valuation_context/infrastructure/__init__.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/caching_repository.py",
+      "label": "caching_repository.py",
+      "module": "src.valuation_context.infrastructure.caching_repository",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "CachingMetricsRepository"
+      ],
+      "functions": [
+        "get_latest",
+        "save",
+        "get_timeseries"
+      ],
+      "path": "src/valuation_context/infrastructure/caching_repository.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/influxdb_repository.py",
+      "label": "influxdb_repository.py",
+      "module": "src.valuation_context.infrastructure.influxdb_repository",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "InfluxDBMetricsRepository"
+      ],
+      "functions": [
+        "save",
+        "get_latest",
+        "get_timeseries",
+        "close"
+      ],
+      "path": "src/valuation_context/infrastructure/influxdb_repository.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/live_metrics_repository.py",
+      "label": "live_metrics_repository.py",
+      "module": "src.valuation_context.infrastructure.live_metrics_repository",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "MetricsFetchResult",
+        "LiveMetricsRepository"
+      ],
+      "functions": [
+        "save",
+        "get_latest",
+        "get_latest_with_quality",
+        "get_timeseries",
+        "clear_cache"
+      ],
+      "path": "src/valuation_context/infrastructure/live_metrics_repository.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/market_environment_provider.py",
+      "label": "market_environment_provider.py",
+      "module": "src.valuation_context.infrastructure.market_environment_provider",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "MacroConfigurationError",
+        "MarketEnvironmentProvider"
+      ],
+      "functions": [
+        "get",
+        "invalidate"
+      ],
+      "path": "src/valuation_context/infrastructure/market_environment_provider.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/peer_group_resolver.py",
+      "label": "peer_group_resolver.py",
+      "module": "src.valuation_context.infrastructure.peer_group_resolver",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "_CacheEntry",
+        "PeerGroupResolver"
+      ],
+      "functions": [
+        "max_peers",
+        "resolve",
+        "peer_fundamentals",
+        "clear_cache"
+      ],
+      "path": "src/valuation_context/infrastructure/peer_group_resolver.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/peer_industries.py",
+      "label": "peer_industries.py",
+      "module": "src.valuation_context.infrastructure.peer_industries",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "IndustryIndex"
+      ],
+      "functions": [
+        "industry_for",
+        "tickers_in",
+        "industry_name",
+        "industries"
+      ],
+      "path": "src/valuation_context/infrastructure/peer_industries.py"
+    },
+    {
+      "id": "src/valuation_context/infrastructure/sector_profile_registry.py",
+      "label": "sector_profile_registry.py",
+      "module": "src.valuation_context.infrastructure.sector_profile_registry",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "SectorProfileRegistry"
+      ],
+      "functions": [
+        "normalize_sector",
+        "register",
+        "resolve",
+        "default_profile",
+        "sectors"
+      ],
+      "path": "src/valuation_context/infrastructure/sector_profile_registry.py"
+    },
+    {
+      "id": "src/valuation_context/repository.py",
+      "label": "repository.py",
+      "module": "src.valuation_context.repository",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "MetricsRepository",
+        "InMemoryMetricsRepository"
+      ],
+      "functions": [
+        "save",
+        "get_latest",
+        "get_timeseries",
+        "save",
+        "get_latest",
+        "get_timeseries"
+      ],
+      "path": "src/valuation_context/repository.py"
+    },
+    {
+      "id": "src/valuation_context/service.py",
+      "label": "service.py",
+      "module": "src.valuation_context.service",
+      "type": "file",
+      "category": "valuation-context",
+      "classes": [
+        "ValuationService"
+      ],
+      "functions": [
+        "repository",
+        "strategy",
+        "profile_registry",
+        "peer_resolver",
+        "market_environment_provider",
+        "assess_stock",
+        "assess",
+        "assess_request",
+        "build_request",
+        "get_metrics",
+        "get_latest_with_quality"
+      ],
+      "path": "src/valuation_context/service.py"
+    },
+    {
+      "id": "BC:stock-info",
+      "label": "Stock Information Context",
+      "type": "bounded-context",
+      "category": "domain-stock"
+    },
+    {
+      "id": "BC:valuation",
+      "label": "Valuation Analysis Context",
+      "type": "bounded-context",
+      "category": "domain-valuation"
+    },
+    {
+      "id": "BC:news",
+      "label": "News Context",
+      "type": "bounded-context",
+      "category": "domain-news"
+    },
+    {
+      "id": "API:FastAPI",
+      "label": "FastAPI (main.py + src/api)",
+      "type": "api",
+      "category": "api-layer"
+    },
+    {
+      "id": "SVC:StockQueryService",
+      "label": "StockQueryService (orchestrator)",
+      "type": "service",
+      "category": "api-layer"
+    },
+    {
+      "id": "EXT:YahooFinance",
+      "label": "Yahoo Finance API",
+      "type": "external",
+      "category": "infrastructure"
+    },
+    {
+      "id": "DB:MongoDB",
+      "label": "MongoDB (stocks/news/rules)",
+      "type": "database",
+      "category": "infrastructure"
+    },
+    {
+      "id": "DB:InfluxDB",
+      "label": "InfluxDB (metrics TS)",
+      "type": "database",
+      "category": "infrastructure"
+    },
+    {
+      "id": "DB:Redis",
+      "label": "Redis (cache 60s TTL)",
+      "type": "database",
+      "category": "infrastructure"
+    },
+    {
+      "id": "CAT:TickerCatalog",
+      "label": "TickerCatalog (offline-first)",
+      "type": "service",
+      "category": "api-layer"
+    }
+  ],
+  "edges": [
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/stock_context/repository.py",
+      "type": "imports",
+      "label": "src.stock_context.repository"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/repository.py",
+      "type": "imports",
+      "label": "src.valuation_context.repository"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/domain/composite.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.composite"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/domain/valuation_strategy.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.valuation_strategy"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/infrastructure/market_environment_provider.py",
+      "type": "imports",
+      "label": "src.valuation_context.infrastructure.market_environment_provider"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/infrastructure/peer_group_resolver.py",
+      "type": "imports",
+      "label": "src.valuation_context.infrastructure.peer_group_resolver"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/infrastructure/sector_profile_registry.py",
+      "type": "imports",
+      "label": "src.valuation_context.infrastructure.sector_profile_registry"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/service.py",
+      "type": "imports",
+      "label": "src.valuation_context.service"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/news_context/repository.py",
+      "type": "imports",
+      "label": "src.news_context.repository"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/news_context/infrastructure/fake_repository.py",
+      "type": "imports",
+      "label": "src.news_context.infrastructure.fake_repository"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/api/stock_query_service.py",
+      "type": "imports",
+      "label": "src.api.stock_query_service"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/news_context/infrastructure/yahoo_finance_repository.py",
+      "type": "imports",
+      "label": "src.news_context.infrastructure.yahoo_finance_repository"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/stock_context/infrastructure/fake_repository.py",
+      "type": "imports",
+      "label": "src.stock_context.infrastructure.fake_repository"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/stock_context/domain/__init__.py",
+      "type": "imports",
+      "label": "src.stock_context.domain"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/stock_context/infrastructure/live_repository.py",
+      "type": "imports",
+      "label": "src.stock_context.infrastructure.live_repository"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/domain/metrics.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.metrics"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/domain/financial_metrics.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.financial_metrics"
+    },
+    {
+      "source": "src/api/dependencies.py",
+      "target": "src/valuation_context/infrastructure/live_metrics_repository.py",
+      "type": "imports",
+      "label": "src.valuation_context.infrastructure.live_metrics_repository"
+    },
+    {
+      "source": "src/api/health.py",
+      "target": "src/api/models.py",
+      "type": "imports",
+      "label": "src.api.models"
+    },
+    {
+      "source": "src/api/routes.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/api/routes.py",
+      "target": "src/stock_context/domain/exchange.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.exchange"
+    },
+    {
+      "source": "src/api/routes.py",
+      "target": "src/api/stock_query_service.py",
+      "type": "imports",
+      "label": "src.api.stock_query_service"
+    },
+    {
+      "source": "src/api/routes.py",
+      "target": "src/api/models.py",
+      "type": "imports",
+      "label": "src.api.models"
+    },
+    {
+      "source": "src/api/routes.py",
+      "target": "src/api/dependencies.py",
+      "type": "imports",
+      "label": "src.api.dependencies"
+    },
+    {
+      "source": "src/api/routes.py",
+      "target": "src/api/health.py",
+      "type": "imports",
+      "label": "src.api.health"
+    },
+    {
+      "source": "src/api/routes.py",
+      "target": "src/api/ticker_catalog.py",
+      "type": "imports",
+      "label": "src.api.ticker_catalog"
+    },
+    {
+      "source": "src/api/stock_query_service.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/api/stock_query_service.py",
+      "target": "src/stock_context/domain/exchange.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.exchange"
+    },
+    {
+      "source": "src/api/stock_query_service.py",
+      "target": "src/stock_context/repository.py",
+      "type": "imports",
+      "label": "src.stock_context.repository"
+    },
+    {
+      "source": "src/api/stock_query_service.py",
+      "target": "src/valuation_context/domain/peer_group.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.peer_group"
+    },
+    {
+      "source": "src/api/stock_query_service.py",
+      "target": "src/valuation_context/domain/valuation_request.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.valuation_request"
+    },
+    {
+      "source": "src/api/stock_query_service.py",
+      "target": "src/valuation_context/service.py",
+      "type": "imports",
+      "label": "src.valuation_context.service"
+    },
+    {
+      "source": "src/api/stock_query_service.py",
+      "target": "src/news_context/repository.py",
+      "type": "imports",
+      "label": "src.news_context.repository"
+    },
+    {
+      "source": "src/api/ticker_seed.py",
+      "target": "src/catalog/ticker_seed.py",
+      "type": "imports",
+      "label": "src.catalog.ticker_seed"
+    },
+    {
+      "source": "src/clients/yahoo_finance.py",
+      "target": "src/valuation_context/domain/financial_metrics.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.financial_metrics"
+    },
+    {
+      "source": "src/clients/yahoo_finance.py",
+      "target": "src/valuation_context/domain/metrics.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.metrics"
+    },
+    {
+      "source": "src/news_context/background_job.py",
+      "target": "src/news_context/service.py",
+      "type": "imports",
+      "label": "src.news_context.service"
+    },
+    {
+      "source": "src/news_context/domain/news_article.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/news_context/infrastructure/fake_repository.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/news_context/infrastructure/mongo_repository.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/news_context/infrastructure/mongo_repository.py",
+      "target": "src/news_context/domain/__init__.py",
+      "type": "imports",
+      "label": "src.news_context.domain"
+    },
+    {
+      "source": "src/news_context/infrastructure/mongo_repository.py",
+      "target": "src/news_context/repository.py",
+      "type": "imports",
+      "label": "src.news_context.repository"
+    },
+    {
+      "source": "src/news_context/infrastructure/yahoo_finance_repository.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/news_context/infrastructure/yahoo_finance_repository.py",
+      "target": "src/news_context/domain/news_article.py",
+      "type": "imports",
+      "label": "src.news_context.domain.news_article"
+    },
+    {
+      "source": "src/news_context/infrastructure/yahoo_finance_repository.py",
+      "target": "src/news_context/infrastructure/yahoo_finance_news_adapter.py",
+      "type": "imports",
+      "label": "src.news_context.infrastructure.yahoo_finance_news_adapter"
+    },
+    {
+      "source": "src/news_context/infrastructure/yahoo_finance_repository.py",
+      "target": "src/news_context/repository.py",
+      "type": "imports",
+      "label": "src.news_context.repository"
+    },
+    {
+      "source": "src/news_context/repository.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/news_context/service.py",
+      "target": "src/stock_context/domain/ticker.py",
+      "type": "imports",
+      "label": "src.stock_context.domain.ticker"
+    },
+    {
+      "source": "src/news_context/service.py",
+      "target": "src/news_context/domain/__init__.py",
+      "type": "imports",
+      "label": "src.news_context.domain"
+    },
+    {
+      "source": "src/news_context/service.py",
+      "target": "src/news_context/domain/exceptions.py",
+      "type": "imports",
+      "label": "src.news_context.domain.exceptions"
+    },
+    {
+      "source": "src/news_context/service.py",
+      "target": "src/news_context/infrastructure/yahoo_finance_news_adapter.py",
+      "type": "imports",
+      "label": "src.news_context.infrastructure.yahoo_finance_news_adapter"
+    },
+    {
+      "source": "src/news_context/service.py",
+      "target": "src/news_context/repository.py",
+      "type": "imports",
+      "label": "src.news_context.repository"
+    },
+    {
+      "source": "src/stock_context/domain/services.py",
+      "target": "src/stock_context/repository.py",
+      "type": "imports",
+      "label": "src.stock_context.repository"
+    },
+    {
+      "source": "src/stock_context/infrastructure/live_repository.py",
+      "target": "src/catalog/ticker_seed.py",
+      "type": "imports",
+      "label": "src.catalog.ticker_seed"
+    },
+    {
+      "source": "src/stock_context/infrastructure/live_repository.py",
+      "target": "src/clients/yahoo_finance.py",
+      "type": "imports",
+      "label": "src.clients.yahoo_finance"
+    },
+    {
+      "source": "src/valuation_context/background_job.py",
+      "target": "src/clients/yahoo_finance.py",
+      "type": "imports",
+      "label": "src.clients.yahoo_finance"
+    },
+    {
+      "source": "src/valuation_context/background_job.py",
+      "target": "src/valuation_context/domain/exceptions.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.exceptions"
+    },
+    {
+      "source": "src/valuation_context/background_job.py",
+      "target": "src/valuation_context/domain/financial_metrics.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.financial_metrics"
+    },
+    {
+      "source": "src/valuation_context/background_job.py",
+      "target": "src/valuation_context/repository.py",
+      "type": "imports",
+      "label": "src.valuation_context.repository"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/live_metrics_repository.py",
+      "target": "src/clients/yahoo_finance.py",
+      "type": "imports",
+      "label": "src.clients.yahoo_finance"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/market_environment_provider.py",
+      "target": "src/valuation_context/domain/market_environment.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.market_environment"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/peer_group_resolver.py",
+      "target": "src/catalog/ticker_seed.py",
+      "type": "imports",
+      "label": "src.catalog.ticker_seed"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/peer_group_resolver.py",
+      "target": "src/valuation_context/domain/peer_group.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.peer_group"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/peer_group_resolver.py",
+      "target": "src/valuation_context/infrastructure/peer_industries.py",
+      "type": "imports",
+      "label": "src.valuation_context.infrastructure.peer_industries"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/peer_group_resolver.py",
+      "target": "src/valuation_context/infrastructure/sector_profile_registry.py",
+      "type": "imports",
+      "label": "src.valuation_context.infrastructure.sector_profile_registry"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/peer_group_resolver.py",
+      "target": "src/clients/yahoo_finance.py",
+      "type": "imports",
+      "label": "src.clients.yahoo_finance"
+    },
+    {
+      "source": "src/valuation_context/infrastructure/sector_profile_registry.py",
+      "target": "src/valuation_context/domain/sector_profile.py",
+      "type": "imports",
+      "label": "src.valuation_context.domain.sector_profile"
+    },
+    {
+      "source": "API:FastAPI",
+      "target": "SVC:StockQueryService",
+      "type": "delegates",
+      "label": "Depends(get_stock_query_service)"
+    },
+    {
+      "source": "SVC:StockQueryService",
+      "target": "BC:stock-info",
+      "type": "queries",
+      "label": "find_by_ticker"
+    },
+    {
+      "source": "SVC:StockQueryService",
+      "target": "BC:valuation",
+      "type": "queries",
+      "label": "assess_stock"
+    },
+    {
+      "source": "SVC:StockQueryService",
+      "target": "BC:news",
+      "type": "queries",
+      "label": "find_by_ticker limit=5"
+    },
+    {
+      "source": "BC:stock-info",
+      "target": "EXT:YahooFinance",
+      "type": "fetches",
+      "label": "LiveStockRepository"
+    },
+    {
+      "source": "BC:valuation",
+      "target": "EXT:YahooFinance",
+      "type": "fetches",
+      "label": "LiveMetricsRepository / ACL"
+    },
+    {
+      "source": "BC:news",
+      "target": "EXT:YahooFinance",
+      "type": "fetches",
+      "label": "YahooFinanceNewsRepository"
+    },
+    {
+      "source": "BC:stock-info",
+      "target": "DB:MongoDB",
+      "type": "persists",
+      "label": "stocks collection"
+    },
+    {
+      "source": "BC:valuation",
+      "target": "DB:InfluxDB",
+      "type": "persists",
+      "label": "stock_metrics measurement"
+    },
+    {
+      "source": "BC:valuation",
+      "target": "DB:Redis",
+      "type": "caches",
+      "label": "60s TTL"
+    },
+    {
+      "source": "BC:news",
+      "target": "DB:MongoDB",
+      "type": "persists",
+      "label": "news_articles (TTL 30d)"
+    },
+    {
+      "source": "API:FastAPI",
+      "target": "CAT:TickerCatalog",
+      "type": "uses",
+      "label": "/api/tickers* offline-first"
+    },
+    {
+      "source": "CAT:TickerCatalog",
+      "target": "DB:MongoDB",
+      "type": "optional-cache",
+      "label": "never required"
+    }
+  ]
+}
