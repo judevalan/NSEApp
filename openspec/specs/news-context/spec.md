@@ -2,8 +2,8 @@
 
 **Spec ID**: `news-context`  
 **Version**: `1.0.0`  
-**Status**: DRAFT  
-**Last Updated**: May 31, 2026  
+**Status**: IMPLEMENTED  
+**Last Updated**: November 14, 2026  
 
 ---
 
@@ -229,8 +229,9 @@ For unit testing without MongoDB dependency.
 - [x] NewsRepository interface with find_by_ticker, save, exists methods
 - [x] MongoDB implementation with proper indexes
 - [x] In-memory fake repository for tests
-- [ ] Unit tests for NewsArticle validation
-- [ ] Unit tests for NewsRepository interface
+- [x] Unit tests for NewsArticle validation (`tests/unit/news_context/domain/`)
+- [x] Unit tests for NewsRepository interface (`tests/unit/news_context/infrastructure/`)
+- [x] Unit tests for the fetching service and background job
 
 ---
 
@@ -249,12 +250,19 @@ For unit testing without MongoDB dependency.
 - ✅ NewsRepository interface (`src/news_context/repository.py`)
 - ✅ FakeNewsRepository for testing (`src/news_context/infrastructure/fake_repository.py`)
 - ✅ MongoNewsRepository for production (`src/news_context/infrastructure/mongo_repository.py`)
-- ✅ DI wiring in dependencies.py
+- ✅ Yahoo Finance news adapter and repository
+- ✅ NewsService and background fetch job
+- ✅ DI wiring in dependencies.py and the unified stock query
 
 ### Pending
-- ⏳ Unit tests for NewsArticle validation
-- ⏳ Unit tests for NewsRepository interface
-- ⏳ NewsService for background fetching (Phase 2)
+- ⏳ Standalone news endpoint (tracked in `harden-live-data-pipeline`)
+- ⏳ Automated BDD pilot for the scenarios in `bdd-scenarios.md`
+
+### Lineage
+The original change record was not archived in 2026. A reconstructed record
+exists at `openspec/changes/archive/2026-06-01-implement-news-context/` and is
+explicitly marked as reconstructed. The behavioural contract above is
+authoritative.
 
 ### BDD Scenarios
 See [bdd-scenarios.md](./bdd-scenarios.md) for complete Gherkin scenarios covering:

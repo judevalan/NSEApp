@@ -18,22 +18,35 @@ Retail investors struggle to evaluate stocks across multiple financial metrics s
 
 ---
 
-## 📋 Constitution-First Architecture
+## 📋 Specification-First Architecture
 
-NSEApp is built using **Spec-Driven Development**: all architectural decisions, domain models, and implementation guidance are documented in versioned constitutional files **before** code is written.
+NSEApp is built using **Spec-Driven Development**. The authoritative
+specification is the OpenSpec capability set:
 
-### Core Constitutional Files
+- **[`openspec/specs/`](./openspec/specs/)** — one directory per capability, with
+  normative requirements and Gherkin scenarios.
+- **[`openspec/changes/`](./openspec/changes/)** — the only place behaviour is
+  proposed and archived.
 
-| File | Purpose | Status |
+CI enforces `openspec validate --all --strict`, and the backend coverage gate is
+85%. See [`openspec/README.md`](./openspec/README.md) for the workflow.
+
+### Frozen constitution (Phase 0 baseline)
+
+The four constitution documents explain intent and architecture. They are frozen
+at the versions below and do **not** override the capability specs.
+
+| File | Purpose | Version |
 |------|---------|--------|
-| [spec.md](./spec.md) | **Domain specification** — ubiquitous language, aggregates, events, business rules | ✅ v0.1.0 |
-| [plan.md](./plan.md) | **Architecture specification** — ADRs, design patterns, deployment, databases | ✅ v0.1.0 |
-| [tasks.md](./tasks.md) | **Work breakdown** — 16 stories across 3 epics (8-12 week MVP timeline) | ✅ v0.1.0 |
-| [tests.md](./tests.md) | **Testing specification** — TDD/ATDD/BDD strategies, scenarios, coverage goals | ✅ v0.1.0 |
-| [REFINEMENT-valuation-strategy.md](./REFINEMENT-valuation-strategy.md) | **Deep-dive** — Valuation strategy formulas, alignment scoring, edge cases | ✅ v0.1.1 |
-| [CHANGELOG.md](./CHANGELOG.md) | **Version history** — Constitution releases, changes, roadmap | ✅ v0.1.0 |
+| [spec.md](./spec.md) | **Domain specification** — ubiquitous language, aggregates, events, business rules | v0.1.0 |
+| [plan.md](./plan.md) | **Architecture specification** — ADRs, design patterns, deployment, databases | v0.2.1 |
+| [tasks.md](./tasks.md) | **Work breakdown** — Phase 0 stories and acceptance criteria | v0.1.0 |
+| [tests.md](./tests.md) | **Testing strategy** — TDD/ATDD/BDD approach and coverage goals | v0.1.0 |
+| [REFINEMENT-valuation-strategy.md](./REFINEMENT-valuation-strategy.md) | **Deep-dive** — valuation strategy formulas, alignment scoring, edge cases | v0.1.1 |
+| [CHANGELOG.md](./CHANGELOG.md) | **Version history** — constitution releases and governance changes | — |
 
-**Version**: Constitution-v0.1.0 ✅ (Phase 0 MVP baseline)
+**Governance baseline**: `constitution-v0.2.0` (2026-11-14). The tag marks the
+spec-governance reset; per-file versions above remain authoritative.
 
 ---
 
@@ -160,62 +173,62 @@ python tools/gen_force_graph.py    # interactive html
 3. **ValuationAssessment** — Alignment scores, confidence, reasoning
 4. **NewsArticle** — Headline, summary, source, published date
 
-**Valuation Logic**:
-- ALL 4 metrics must align (P/E ≤ 15, P/B ≤ 1, P/CF ≤ 5, Debt < 5B) → **UNDERVALUED**
-- Alignment score per metric: 0-100
-- Confidence = avg(alignment scores) - 5% freshness buffer
-- Special handling for: negative EPS, new IPOs, extreme debt
+**Valuation Logic** (current model):
 
-See [REFINEMENT-valuation-strategy.md](./REFINEMENT-valuation-strategy.md) for detailed formulas.
+- Sector-relative signals (P/E, P/B, P/CF, PEG, leverage) scored against a
+  peer group and sector profile, not fixed absolute thresholds.
+- Growth adjustment and intrinsic-value methods (DCF, Graham number,
+  peer-implied value) contribute where inputs are available.
+- A weighted composite produces `UNDERVALUED`, `FAIRLY_VALUED`, or `OVERVALUED`
+  with confidence and data-coverage reporting; missing evidence lowers coverage
+  instead of producing a confident call.
+
+The normative contract is
+[`openspec/specs/valuation-strategy/`](./openspec/specs/valuation-strategy/) and
+the related `valuation-*` capabilities. The historical refinement document
+predates the September 2026 rewrite and is retained for context only.
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Clone & Setup
+### 1. Clone & setup
 
 ```bash
-# Clone repository
 git clone <repo-url> NSEApp
 cd NSEApp
 
-# Verify constitution
-cat spec.md plan.md tasks.md tests.md
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+
+pip install -r requirements.txt
 ```
 
-### 2. Read the Constitution (15-20 min)
+### 2. Read the specs (15-20 min)
 
-1. **spec.md** (5 min) — Understand the domain: stocks, valuation, news
-2. **plan.md** (5 min) — Learn architecture: monolith, 3 contexts, databases
-3. **tasks.md** (5 min) — See the 16 stories across 3 epics
-4. **tests.md** (5 min) — Understand testing strategy
+1. [`openspec/specs/`](./openspec/specs/) — current behaviour (authoritative)
+2. [`openspec/README.md`](./openspec/README.md) — workflow, CLI, archive policy
+3. [`spec.md`](./spec.md) / [`plan.md`](./plan.md) — domain and architecture intent (frozen)
+4. [`openspec/legacy/`](./openspec/legacy/) — retired documents (historical only)
 
-### 3. Development Environment
+### 3. Validate and run
 
 ```bash
-# Create Python environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+openspec validate --all --strict --no-interactive
+python -m pytest
+python main.py                 # API at http://localhost:8000
 
-# Install dependencies (when ready)
-pip install fastapi uvicorn pymongo influxdb-client redis pytest behave
+cd workspace/frontend
+npm ci && npm run dev          # SPA dev server
 ```
 
-### 4. Start Implementation
+### 4. Start a change
 
-Begin with **Story-1.1: Stock Domain Model** (tasks.md > Epic-1)
-
-```python
-# src/stock_context/domain/ticker.py
-class Ticker:
-    """Value object for stock ticker validation"""
-    def __init__(self, symbol: str):
-        if not symbol or len(symbol) > 10:
-            raise ValueError(f"Invalid ticker: {symbol}")
-        self._symbol = symbol.upper()
+```bash
+openspec new change <change-name>
+# write proposal.md, tasks.md, and specs/<capability>/spec.md
 ```
-
-Reference [spec.md](./spec.md#31-stock-aggregate) for domain invariants.
 
 ---
 
@@ -424,84 +437,88 @@ locust -f tests/load/         # Load testing
 ```
 NSEApp/
 ├── README.md                           (this file)
-├── CHANGELOG.md                        (constitution versions)
-├── spec.md                             (domain specification)
-├── plan.md                             (architecture specification)
-├── tasks.md                            (story breakdown)
-├── tests.md                            (testing specification)
-├── REFINEMENT-valuation-strategy.md   (pattern deep-dive)
-├── PHASE4-VALIDATION-CHECKLIST.md     (constitutional validation)
+├── CHANGELOG.md                        (constitution + governance history)
+├── spec.md / plan.md / tasks.md / tests.md   (frozen Phase 0 constitution)
+├── REFINEMENT-valuation-strategy.md   (valuation deep-dive)
+├── PHASE4-VALIDATION-CHECKLIST.md     (historical validation checklist)
 │
-├── src/                                (implementation - not yet started)
+├── openspec/
+│   ├── specs/                          (authoritative capability specs, 27)
+│   ├── changes/                        (active changes + archive/)
+│   ├── legacy/                         (retired, non-authoritative)
+│   └── README.md                       (workflow and CLI)
+│
+├── src/                                (implementation)
 │   ├── stock_context/
 │   ├── valuation_context/
 │   └── news_context/
 │
-└── tests/                              (test suites - not yet started)
-    ├── unit/
-    ├── integration/
-    └── features/
+├── tests/                              (1,335 backend tests)
+│   ├── unit/
+│   └── integration/
+│
+└── workspace/frontend/                 (React SPA, Vitest)
 ```
 
 ---
 
-## 🔄 Constitution-Driven Development
+## 🔄 Spec-Driven Development
 
-NSEApp follows **Spec-Driven Development**:
+NSEApp follows **Spec-Driven Development** through OpenSpec:
 
-1. **Specification-first** — Write constitution before code
-2. **Traceable** — Every story links to spec sections
-3. **Versioned** — Constitution versions tagged in git (e.g., `constitution-v0.1.0`)
-4. **Living** — Evolves with codebase (Phase 1/2 updates documented)
+1. **Specification-first** — validate, then create a change before writing code.
+2. **Traceable** — requirements and scenarios map to named capabilities and tests.
+3. **Versioned** — constitution and governance states are tagged in git.
+4. **Enforced** — CI fails on an invalid spec or coverage below 85%.
 
-### Baseline Commit
-
-The constitution is now validated and ready. To lock Phase 0:
+### Daily workflow
 
 ```bash
-cd d:\Jude\Codex\NSEApp
-git add spec.md plan.md tasks.md tests.md REFINEMENT-valuation-strategy.md CHANGELOG.md README.md
-git commit -m "Constitution v0.1.0: NSEApp MVP specification
-
-Spec-Driven Development baseline for Phase 0:
-- Domain: 3 bounded contexts, 4 aggregates, 5 value objects
-- Architecture: Monolithic, 5 ADRs, 3 databases
-- Implementation: 16 stories across 3 epics (8-12 weeks)
-- Testing: TDD/ATDD/BDD with 85% coverage target
-- Validation: ✅ Complete coverage, ✅ Full traceability
-
-Next: Begin Story-1.1 (Stock Domain Model, 3-5 days)"
-git tag -a constitution-v0.1.0 -m "Baseline constitutional commit for Phase 0 MVP"
-git push origin main --tags
+openspec validate --all --strict --no-interactive
+openspec new change <change-name>
+# edit proposal.md, tasks.md, specs/<capability>/spec.md
+python -m pytest
+openspec archive <change-name> --yes      # or --skip-specs with a recorded reason
 ```
+
+### Baseline
+
+The `pre-governance-baseline` tag is the snapshot taken before the 2026-11-14
+remediation. `constitution-v0.2.0` marks the governance reset that introduced
+spec validation, the coverage gate, and the single-source-of-truth layout.
 
 ---
 
 ## 🤝 Contributing
 
-All code changes should reference the constitution:
+All code changes reference an OpenSpec change and its capability spec:
 
 ```bash
-# Create feature branch
-git checkout -b feature/story-1-1-stock-domain
+# Create a feature branch and an OpenSpec change
+git checkout -b feature/<change-name>
+openspec new change <change-name>
 
-# Make changes, commit with reference
-git commit -m "implement: Stock value object (spec.md#3.1, tasks.md:Story-1.1)"
+# Implement, with tests
+git commit -m "feat(<capability>): <summary> (see openspec/changes/<change-name>)"
 
-# Pull request references story
-# PR Title: "Story-1.1: Stock Domain Model"
-# PR Body: "Implements spec.md section 3.1 and tasks.md Story-1.1"
+# Validate and archive
+openspec validate --all --strict --no-interactive
+openspec archive <change-name> --yes
 ```
+
+Direct edits to `openspec/specs/` outside a change are not accepted; propose a
+delta instead.
 
 ---
 
 ## 📞 Support
 
-- **Domain questions** → See [spec.md](./spec.md)
-- **Architecture questions** → See [plan.md](./plan.md)
-- **Implementation questions** → See [tasks.md](./tasks.md) and [tests.md](./tests.md)
+- **Current behaviour** → See [`openspec/specs/`](./openspec/specs/) and [openspec/README.md](./openspec/README.md)
+- **Domain intent** → See [spec.md](./spec.md)
+- **Architecture intent** → See [plan.md](./plan.md)
+- **Testing strategy** → See [tests.md](./tests.md)
 - **Valuation logic** → See [REFINEMENT-valuation-strategy.md](./REFINEMENT-valuation-strategy.md)
-- **Constitution versions** → See [CHANGELOG.md](./CHANGELOG.md)
+- **Version history** → See [CHANGELOG.md](./CHANGELOG.md)
 
 ---
 
@@ -513,20 +530,19 @@ git commit -m "implement: Stock value object (spec.md#3.1, tasks.md:Story-1.1)"
 
 ## ✅ Validation Status
 
-| Component | Status | Confidence |
-|-----------|--------|-----------|
-| Domain Model | ✅ Complete | 99% |
-| Architecture | ✅ Locked | 99% |
-| Work Breakdown | ✅ 16 Stories | 95% |
-| Testing Strategy | ✅ Defined | 90% |
-| Valuation Logic | ✅ Refined | 98% |
-| Constitution | ✅ v0.1.0 Ready | ⭐⭐⭐⭐⭐ |
+| Component | Status |
+|-----------|--------|
+| Capability specs | ✅ 27 capabilities, strict-valid |
+| OpenSpec changes | ✅ 1 active (`harden-live-data-pipeline`) |
+| Backend tests | ✅ 1,335 passing |
+| Backend coverage | ✅ 87% (gate: 85%) |
+| Frontend tests | ✅ 16 passing |
+| CI gates | ✅ specs, coverage, frontend tests |
 
-**Status**: Ready for implementation. Begin Story-1.1 (Stock Domain Model).
+**Status**: Implemented and governed. See `openspec/changes/` for active work.
 
 ---
 
-**Last Updated**: 2025-05-03  
-**Constitution Version**: v0.1.0  
-**Phase**: 0 (MVP)  
-**Next Review**: After Story-1.4 completion (end of Epic-1)
+**Last Updated**: 2026-11-14  
+**Governance baseline**: `constitution-v0.2.0`  
+**Specification**: [`openspec/specs/`](./openspec/specs/)

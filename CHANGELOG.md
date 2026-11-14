@@ -7,6 +7,23 @@ All notable changes to the NSEApp project constitution are documented here.
 
 ## [Unreleased]
 
+### Spec Governance Reset (2026-11-14)
+- Established version control: baseline commit and `pre-governance-baseline` tag.
+- CI now validates specs (`openspec validate --all --strict`), enforces 85%
+  backend coverage, and runs frontend tests.
+- Archived `deprecation-fix-datetime-utcnow` (with a pytest warning gate) and
+  `implement-real-time-integration`; opened `harden-live-data-pipeline` for the
+  10 remaining live-data reliability/observability items.
+- Retired the four pre-rewrite `valuation-analysis-*` capabilities, added
+  `valuation-context-errors`, and filled all `TBD` purposes; 27 capabilities now
+  strict-validate.
+- Backfilled a reconstructed `implement-news-context` lineage record and set the
+  `news-context` status to IMPLEMENTED.
+- Moved legacy `nseapp-*.md` specifications and `.github/constitution/` to
+  `openspec/legacy/`; `openspec/specs/` is the single source of truth.
+- Constitution remains frozen at spec v0.1.0, plan v0.2.1, tasks v0.1.0,
+  tests v0.1.0. The governance milestone is tagged `constitution-v0.2.0`.
+
 ### Phase 1 Planning Complete (May 30, 2026)
 - [x] Detailed Phase 1 epic structure created in tasks.md
 - [x] Epic-4: User Authentication & Watchlists (Stories 4.1-4.3)
@@ -204,6 +221,13 @@ Files created in `d:\Jude\Codex\NSEApp\`:
 ---
 
 ## Semantic Versioning for Constitution
+
+> **Tag usage note (2026-11-14)**: the `constitution-v0.2.0` tag marks the
+> spec-governance reset (OpenSpec validation in CI, coverage gate, single source
+> of truth). It does **not** denote a constitution content release, and the
+> per-file headers (`spec-v0.1.0`, `plan-v0.2.1`, `tasks-v0.1.0`,
+> `tests-v0.1.0`) remain authoritative. The examples below describe the
+> intended scheme for future content releases.
 
 ### Version Format: `constitution-v{major}.{minor}.{patch}`
 

@@ -1,268 +1,144 @@
-# NSEApp OpenSpec Integration
+# OpenSpec in NSEApp
 
-This directory contains OpenSpec specifications that provide specification-driven development framework for NSEApp.
+OpenSpec is the specification system for this repository. The **source of truth
+is `openspec/specs/`**, and every behaviour change flows through a change in
+`openspec/changes/`. CI runs `openspec validate --all --strict`, so an invalid
+or drifted specification fails the build.
 
-## Overview
+The root `spec.md`, `plan.md`, `tasks.md`, and `tests.md` are the frozen Phase 0
+constitution (v0.2.0). They explain intent and architecture; they do **not**
+override the capability specs. Legacy specification trees are parked in
+`openspec/legacy/` and are not authoritative.
 
-OpenSpec leverages the existing constitutional documents (spec.md, plan.md, tasks.md, tests.md) as the source of truth for all development decisions. Each specification in this directory references and extends the corresponding constitutional document.
+## CLI version
 
-## Specifications
-
-### [Domain Model](specs/nseapp-domain-model.md)
-**Spec ID**: `nseapp-domain-model` | **Version**: 1.0.0
-
-Defines the core domain model, bounded contexts, and business rules:
-- 3 Bounded Contexts (Stock Information, Valuation Analysis, News)
-- Core Aggregates (Stock, FinancialMetrics, NewsArticle)
-- Value Objects (Ticker, Exchange, PERatio, etc.)
-- Business Invariants and Rules
-
-**Source of Truth**: [`spec.md`](../spec.md) sections 3.1-3.3
-
----
-
-### [Architecture & Design](specs/nseapp-architecture.md)
-**Spec ID**: `nseapp-architecture` | **Version**: 1.0.0
-
-Defines architectural decisions and system design:
-- 4 ADRs (Monolithic Phase 0, Sync communication, DB isolation, Time-series DB)
-- System architecture diagram
-- Package structure (extraction-ready for Phase 1)
-- Technology stack (FastAPI, MongoDB, InfluxDB, Redis)
-
-**Source of Truth**: [`plan.md`](../plan.md) sections 1-4
-
----
-
-### [Phase 0 Work Items](specs/nseapp-phase0-tasks.md)
-**Spec ID**: `nseapp-phase0-tasks` | **Version**: 1.0.0
-
-Defines the complete work breakdown for MVP:
-- 3 Epics (Stock Context, Valuation Context, News + API)
-- 12 Stories with effort estimates (3-7 days each)
-- Acceptance criteria for each story
-- Definition of Done
-
-**Source of Truth**: [`tasks.md`](../tasks.md) sections 1-3
-
----
-
-### [Testing Strategy](specs/nseapp-test-strategy.md)
-**Spec ID**: `nseapp-test-strategy` | **Version**: 1.0.0
-
-Defines the testing approach and patterns:
-- Test pyramid distribution (70% unit, 20% integration, 10% BDD)
-- TDD patterns for value objects, aggregates, services
-- ATDD patterns for repository and API integration tests
-- BDD scenarios in Gherkin for acceptance criteria
-- Test file organization and execution commands
-
-**Source of Truth**: [`tests.md`](../tests.md) sections 1-8
-
----
-
-## Workflow
-
-### 1. Creating a Change
-
-When starting work on a story, create an OpenSpec change:
+The repository pins `@fission-ai/openspec@1.3.1`, matching local and CI
+behaviour. Treat a CLI major upgrade as its own change.
 
 ```bash
-# Example: Start Story-1.1 (Stock Domain Model)
-openspec new change implement-stock-domain-model
+npm install --global @fission-ai/openspec@1.3.1
+openspec --version
 ```
 
-This creates a change directory with proposal, specs, design, and tasks artifacts.
-
-### 2. Linking Code to Specifications
-
-In pull request descriptions, reference the specification and story:
-
-```
-## Story Reference
-Implements `nseapp-domain-model:3.1` (Stock Aggregate)
-Addresses story: `nseapp-phase0-tasks` Story-1.1
-
-## Changes
-- Implemented Stock aggregate root
-- Implemented Ticker and Exchange value objects
-- Added unit tests for validation
-```
-
-### 3. Validating Against Specifications
-
-Before submitting code:
-
-1. **Run unit tests** (70% of effort should be here):
-   ```bash
-   pytest tests/unit/stock_context/ -v
-   ```
-
-2. **Run integration tests** (20% of effort):
-   ```bash
-   pytest tests/integration/stock_context/ -v
-   ```
-
-3. **Run BDD scenarios** (10% of effort):
-   ```bash
-   behave features/stock_context.feature
-   ```
-
-4. **Validate specification compliance**:
-   - All acceptance criteria in the story met?
-   - Code follows domain-driven design principles?
-   - Package structure maintained (no cross-context imports)?
-
-### 4. Archiving Completed Changes
-
-When a story is completed:
-
-```bash
-openspec archive implement-stock-domain-model
-```
-
-This moves the change to the archive and updates the main specification with lessons learned.
-
-## Directory Structure
+## Directory layout
 
 ```
 openspec/
-├── specs/                          # Active specifications
-│   ├── nseapp-domain-model.md      # Domain model spec
-│   ├── nseapp-architecture.md      # Architecture spec
-│   ├── nseapp-phase0-tasks.md      # Work items spec
-│   └── nseapp-test-strategy.md     # Testing spec
-├── changes/                        # Active change proposals
-│   └── archive/                    # Completed changes
-├── NSEAPP-OPENSPEC-INIT.md        # Project initialization proposal
-└── README.md                       # This file
+├── specs/                 # Authoritative capability specs (one dir per capability)
+│   ├── rest-api-endpoint/
+│   │   └── spec.md
+│   ├── news-context/
+│   └── ...                # 27 capabilities
+├── changes/               # Active changes only
+│   ├── <change-name>/
+│   │   ├── proposal.md
+│   │   ├── tasks.md
+│   │   └── specs/<capability>/spec.md   # ADDED/MODIFIED/REMOVED deltas
+│   └── archive/           # Completed changes, dated
+├── legacy/                # Frozen, non-authoritative documents
+└── README.md
 ```
 
-## Spec-to-Code Traceability
+## Workflow
 
-Each specification is linked to constitutional documents:
-
-| Spec File | Constitution | Section | Purpose |
-|-----------|--------------|---------|---------|
-| `nseapp-domain-model.md` | spec.md | 3.1-3.3 | Domain model definition |
-| `nseapp-architecture.md` | plan.md | 1-4 | Architectural decisions |
-| `nseapp-phase0-tasks.md` | tasks.md | 1-3 | Work breakdown structure |
-| `nseapp-test-strategy.md` | tests.md | 1-8 | Testing approach |
-
-## Key Principles
-
-### 1. Specifications Drive Development
-All code changes must satisfy a specification. No feature is implemented that doesn't have:
-- Business rule in domain spec
-- Architecture decision in architecture spec
-- Story/acceptance criteria in tasks spec
-- Test scenarios in test strategy spec
-
-### 2. Tests Validate Specifications
-Tests (unit, integration, BDD) verify that code implements specifications correctly:
-- Unit tests validate domain business rules
-- Integration tests validate architecture decisions
-- BDD scenarios validate acceptance criteria
-
-### 3. Specifications Evolve with Code
-As you discover new requirements:
-- Add new business rules to `nseapp-domain-model.md`
-- Create ADRs for architecture changes in `nseapp-architecture.md`
-- Add stories to `nseapp-phase0-tasks.md`
-- Add test scenarios to `nseapp-test-strategy.md`
-
-### 4. Constitution Documents Are Immutable (Per Version)
-The constitutional documents (spec.md, plan.md, tasks.md, tests.md) are versioned snapshots. Changes are tracked in OpenSpec specifications.
-
-## Running the Full Workflow
+### 1. Validate before you start
 
 ```bash
-# 1. Start a new story
-openspec new change implement-stock-domain-model
-
-# 2. Write tests first (TDD)
-pytest tests/unit/stock_context/domain/test_stock.py -v
-
-# 3. Implement domain model
-# ... write code ...
-
-# 4. Run all tests
-pytest tests/unit/stock_context/ -v
-pytest tests/integration/stock_context/ -v
-behave features/stock_context.feature
-
-# 5. Verify specification compliance
-# ... review against spec document ...
-
-# 6. Submit PR with spec references
-# ... git commit and create PR ...
-
-# 7. Archive completed change
-openspec archive implement-stock-domain-model
+openspec validate --all --strict --no-interactive
 ```
 
-## Getting Started
-
-1. **Read the specifications** (in order):
-   - [Domain Model](specs/nseapp-domain-model.md)
-   - [Architecture](specs/nseapp-architecture.md)
-   - [Work Items](specs/nseapp-phase0-tasks.md)
-   - [Testing Strategy](specs/nseapp-test-strategy.md)
-
-2. **Pick the first story** (Story-1.1 from Phase 0 Tasks spec)
-
-3. **Create a change**:
-   ```bash
-   openspec new change implement-stock-domain-model
-   ```
-
-4. **Follow TDD** using test patterns from Test Strategy spec
-
-5. **Validate against spec** acceptance criteria
-
-6. **Submit PR** with spec references
-
-## Commands Reference
+### 2. Create a change before writing code
 
 ```bash
-# View all specifications
-openspec list --specs
-
-# View a specific specification
-openspec show nseapp-domain-model
-
-# View all active changes
-openspec list --changes
-
-# Create a new change
 openspec new change <change-name>
-
-# Archive a completed change
-openspec archive <change-name>
-
-# Validate a specification
-openspec validate nseapp-domain-model
-
-# Interactive dashboard
-openspec view
-
-# Get enriched instructions for a story
-openspec instructions artifact <artifact-name>
 ```
 
-## Support
+Then write `proposal.md`, `tasks.md`, and delta specs. A change MUST contain at
+least one delta, and every ADDED/MODIFIED requirement MUST have at least one
+`#### Scenario:` block.
 
-For questions about:
-- **Domain model**: See `spec.md` and `nseapp-domain-model.md`
-- **Architecture**: See `plan.md` and `nseapp-architecture.md`
-- **Work items**: See `tasks.md` and `nseapp-phase0-tasks.md`
-- **Testing**: See `tests.md` and `nseapp-test-strategy.md`
+Delta headers:
+
+- `## ADDED Requirements` — new behaviour
+- `## MODIFIED Requirements` — replacement text for an existing requirement
+  (quote the title exactly)
+- `## REMOVED Requirements` — with `**Reason**` and `**Migration**`
+- `## RENAMED Requirements` — old title to new title
+
+### 3. Implement with tests
+
+Each requirement maps to one or more tests. Mark test modules with
+`pytestmark = pytest.mark.spec("<capability>")` (see Phase 5 traceability).
+Gherkin scenarios in specs are normative; automated BDD is incremental.
+
+### 4. Archive with a decision
+
+```bash
+# Normal: merge deltas into openspec/specs/
+openspec archive <change-name> --yes
+
+# Deltas already merged upstream, or no permanent capability is created:
+openspec archive <change-name> --skip-specs --yes
+```
+
+Review `git diff openspec/specs` after every archive. Commit before archiving so
+the operation is revertible.
+
+### 5. Verify
+
+```bash
+openspec validate --all --strict --no-interactive
+openspec list                 # active changes; should normally be 0-1
+openspec list --specs         # capability set
+python -m pytest --cov=src --cov-report=term-missing --cov-fail-under=85
+```
+
+## CI enforcement
+
+`.github/workflows/ci.yml` runs three gates:
+
+| Job | Command |
+|---|---|
+| Spec validation | `openspec validate --all --strict --no-interactive` |
+| Backend tests | `python -m pytest --cov=src --cov-fail-under=85` |
+| Frontend build | `npm test -- --run` then `npm run build` |
+
+## Archive policy
+
+- A change is archived only when its tasks are complete, or the remaining work
+  is moved into a new change and that is recorded in the proposal.
+- `--skip-specs` is used when the deltas are already present in the main specs
+  or when the change is a one-off migration rather than a permanent capability.
+- Full-capability removals cannot be merged by the 1.3.1 CLI (a spec may not
+  have zero requirements). In that case, remove the capability directory and
+  add the replacement manually, then archive with `--skip-specs`; keep the
+  deltas as the audit trail. See
+  `changes/archive/2026-11-14-retire-legacy-valuation-specs/`.
+
+## Known lineage caveats
+
+- `news-context` was delivered in June 2026 without an archived change. Its
+  recorded lineage is `changes/archive/2026-06-01-implement-news-context/`,
+  which is explicitly marked `RECONSTRUCTED.md`.
+- `changes/archive/2026-05-31-fix-datetime-utcnow-deprecation/` is a normalized
+  historical record; the definitive closure is
+  `changes/archive/2026-11-14-deprecation-fix-datetime-utcnow/`.
+
+## Commands reference
+
+```bash
+openspec list                      # active changes
+openspec list --specs              # capabilities
+openspec show <item>               # change or spec detail
+openspec change show <id> --json --deltas-only
+openspec validate --all --strict --no-interactive
+openspec new change <name>
+openspec archive <name> [--skip-specs] [--yes]
+openspec view                      # interactive dashboard
+```
 
 ## References
 
-- OpenSpec Documentation: https://github.com/Fission-AI/OpenSpec
-- Constitutional Documents:
-  - [spec.md](../spec.md) - Domain model & business rules
-  - [plan.md](../plan.md) - Architecture & design decisions
-  - [tasks.md](../tasks.md) - Epics, stories, acceptance criteria
-  - [tests.md](../tests.md) - Testing strategy & scenarios
+- OpenSpec: https://github.com/Fission-AI/OpenSpec
+- Constitution: [`spec.md`](../spec.md), [`plan.md`](../plan.md),
+  [`tasks.md`](../tasks.md), [`tests.md`](../tests.md)
