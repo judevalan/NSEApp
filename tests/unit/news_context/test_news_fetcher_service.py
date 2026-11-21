@@ -15,6 +15,8 @@ from src.news_context.service import (
     NewsFetcherService,
 )
 
+pytestmark = pytest.mark.spec("news-context")
+
 
 class TestNewsFetcherService:
     """Tests for NewsFetcherService."""

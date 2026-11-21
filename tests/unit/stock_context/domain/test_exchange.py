@@ -6,6 +6,8 @@ Reference: spec.md:3.1 (Stock Aggregate - Exchange enum)
 import pytest
 from src.stock_context.domain import Exchange
 
+pytestmark = pytest.mark.spec("stock-aggregate")
+
 
 class TestExchangeEnum:
     """Test Exchange enumeration."""

@@ -12,6 +12,8 @@ from src.valuation_context.infrastructure.sector_profile_registry import (
     normalize_sector,
 )
 
+pytestmark = pytest.mark.spec("sector-benchmarking")
+
 
 class TestNormalizeSector:
     def test_maps_yahoo_spellings_onto_the_catalog_vocabulary(self):

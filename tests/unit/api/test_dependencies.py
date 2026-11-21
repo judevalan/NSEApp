@@ -35,6 +35,8 @@ from src.valuation_context.infrastructure.sector_profile_registry import (
 from src.valuation_context.repository import InMemoryMetricsRepository
 from src.valuation_context.service import ValuationService
 
+pytestmark = pytest.mark.spec("api-dependency-injection")
+
 API_DIR = Path(dependencies.__file__).parent
 
 

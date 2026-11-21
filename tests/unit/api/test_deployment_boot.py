@@ -8,6 +8,9 @@ from fastapi.testclient import TestClient
 
 import main
 
+import pytest
+pytestmark = pytest.mark.spec("deployment-configuration")
+
 
 def test_app_imports_without_store_configuration():
     # Importing ``main`` builds the ASGI app; no store client is constructed,

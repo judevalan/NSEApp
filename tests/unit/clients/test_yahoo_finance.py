@@ -21,6 +21,8 @@ from src.clients.yahoo_finance import (
 )
 from src.valuation_context.domain.metrics import Debt, Industry, Sector
 
+pytestmark = pytest.mark.spec("yahoo-finance-acl")
+
 
 def _num(value):
     """Build a Yahoo `{raw, fmt}` style number field."""

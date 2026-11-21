@@ -32,6 +32,8 @@ from src.valuation_context.domain.metrics import (
     SharePrice,
 )
 
+pytestmark = pytest.mark.spec("financial-metrics")
+
 # ===========================================================================
 # PERatio
 # ===========================================================================

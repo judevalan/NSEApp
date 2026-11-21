@@ -17,6 +17,8 @@ from src.valuation_context.infrastructure.peer_group_resolver import (
 )
 from src.valuation_context.infrastructure.peer_industries import IndustryIndex
 
+pytestmark = pytest.mark.spec("sector-benchmarking")
+
 
 def make_resolver(**kwargs) -> PeerGroupResolver:
     """A resolver with a deterministic clock and no upstream client."""

@@ -8,6 +8,8 @@ from fastapi.testclient import TestClient
 from src.api.health import health
 from src.api.models import HealthResponse, DependencyStatus
 
+pytestmark = pytest.mark.spec("health-check-endpoint")
+
 
 class TestDependencyChecks:
     """Tests for individual dependency health checks."""

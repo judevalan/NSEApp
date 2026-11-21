@@ -6,6 +6,8 @@ Reference: spec.md:3.1 (Stock Aggregate - StockId)
 import pytest
 from src.stock_context.domain import StockId, Ticker, Exchange
 
+pytestmark = pytest.mark.spec("stock-aggregate")
+
 
 class TestStockIdConstruction:
     """Test StockId value object construction."""

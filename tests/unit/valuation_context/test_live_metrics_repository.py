@@ -20,6 +20,9 @@ from src.valuation_context.infrastructure.live_metrics_repository import (
 
 from tests.unit.valuation_context.conftest import make_metrics
 
+import pytest
+pytestmark = pytest.mark.spec("metrics-repository")
+
 
 def _quote(
     metrics=None,

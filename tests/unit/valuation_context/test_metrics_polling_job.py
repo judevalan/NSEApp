@@ -18,6 +18,8 @@ from src.valuation_context.domain.financial_metrics import (
 )
 from src.valuation_context.domain.metrics import EPS, PERatio, PBRatio, PriceToCashFlow, Debt
 
+pytestmark = pytest.mark.spec("metrics-repository")
+
 
 def _quote(metrics, missing_fields=None):
     """Build a QuoteResult-shaped payload returned by the shared client."""

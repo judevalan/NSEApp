@@ -15,9 +15,9 @@ yfinance==0.2.32
 apscheduler==3.10.4
 
 # Testing
-pytest==7.4.3
-pytest-cov==4.1.0
-behave==1.2.6
+pytest==9.0.3
+pytest-cov==7.1.0
+pytest-bdd==9.0.1
 httpx>=0.24,<0.28
 
 # Utilities

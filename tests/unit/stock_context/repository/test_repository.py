@@ -8,6 +8,8 @@ from src.stock_context.domain.stock import Stock
 from src.stock_context.domain.ticker import Ticker
 from src.stock_context.domain.exchange import Exchange
 
+pytestmark = pytest.mark.spec("stock-repository")
+
 
 @pytest.fixture
 def repository():

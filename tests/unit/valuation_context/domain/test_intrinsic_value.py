@@ -25,6 +25,8 @@ from src.valuation_context.domain.intrinsic_value import (
     upside_pct,
 )
 
+pytestmark = pytest.mark.spec("intrinsic-valuation")
+
 D = Decimal
 
 

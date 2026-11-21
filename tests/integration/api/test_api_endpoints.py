@@ -10,6 +10,8 @@ from src.api.routes import router
 from src.api.dependencies import get_stock_query_service
 from src.api.stock_query_service import StockQueryResult, StockNotFoundError
 
+pytestmark = pytest.mark.spec("rest-api-endpoint")
+
 # Create test app
 app = FastAPI()
 app.include_router(router)

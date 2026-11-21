@@ -8,6 +8,8 @@ from src.news_context.infrastructure import FakeNewsRepository
 from src.news_context.domain import NewsArticle, Sentiment
 from src.stock_context.domain.ticker import Ticker
 
+pytestmark = pytest.mark.spec("news-context")
+
 
 class TestFakeNewsRepository:
     """Tests for FakeNewsRepository."""

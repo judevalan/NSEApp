@@ -1,20 +1,16 @@
 # NSEApp: Stock Valuation Platform for Retail Investors
 
-**NSEApp** is a real-time stock valuation platform that helps retail investors identify undervalued stocks on the NSE (National Stock Exchange) and global markets. Built with **Domain-Driven Design**, **Spec-Driven Development**, and **Test-Driven Development**.
+NSEApp is a stock research and valuation application for NSE-listed companies. It combines stock and financial data from Yahoo Finance with sector and peer comparisons to produce a valuation assessment, evidence coverage, and available news. The assessment is informational and is not investment advice.
 
----
+The repository contains a FastAPI backend and a React, TypeScript, and Vite frontend. The backend can run without configured databases; ticker discovery uses a bundled catalog, while live market data requires network access to Yahoo Finance.
 
-## 🎯 Problem Statement
+## Features
 
-Retail investors struggle to evaluate stocks across multiple financial metrics simultaneously:
-- P/E Ratio (Price-to-Earnings)
-- P/B Ratio (Price-to-Book)
-- P/CF (Price-to-Cash Flow)
-- Debt levels
-- Earnings per Share (EPS)
-- Market sentiment (news feeds)
-
-**Solution**: Query a stock ticker and receive a valuation assessment with reasoning explaining why a stock is undervalued or overvalued.
+- Search and browse the bundled NSE ticker catalog.
+- Retrieve stock details, financial metrics, valuation assessments, and news.
+- Compare valuation signals against sector profiles and peers; unavailable evidence is reported rather than treated as a definitive signal.
+- Monitor process health and dependency readiness.
+- Run the API alone, develop the frontend separately, or start the Docker Compose stack.
 
 ---
 
@@ -54,15 +50,11 @@ spec-governance reset; per-file versions above remain authoritative.
 
 ### Technology Stack
 
-- **Language**: Python 3.10+
-- **Web Framework**: FastAPI (REST API)
-- **Primary Database**: MongoDB (stocks, rules, news)
-- **Time-Series DB**: InfluxDB (stock metrics)
-- **Cache**: Redis (5-min TTL metrics cache)
-- **External APIs**: Yahoo Finance (metrics), News APIs
-- **Deployment**: AWS/Azure/GCP
-- **Testing**: Pytest (TDD), Behave (BDD), Locust (load)
-- **CI/CD**: GitHub Actions
+- **Backend**: Python 3.10+, FastAPI, Pydantic
+- **Frontend**: React, TypeScript, Vite
+- **Live market data**: Yahoo Finance through `yfinance`
+- **Optional stores**: MongoDB, InfluxDB, and Redis
+- **Tests**: Pytest and Vitest
 
 ### Three Bounded Contexts
 
@@ -167,68 +159,67 @@ python tools/gen_force_graph.py    # interactive html
 
 ### Core Domain Model
 
-**4 Aggregates**:
-1. **Stock** — Ticker, company name, sector, market cap
-2. **FinancialMetrics** — P/E, P/B, P/CF, Debt, EPS (immutable value objects)
-3. **ValuationAssessment** — Alignment scores, confidence, reasoning
-4. **NewsArticle** — Headline, summary, source, published date
-
-**Valuation Logic** (current model):
-
-- Sector-relative signals (P/E, P/B, P/CF, PEG, leverage) scored against a
-  peer group and sector profile, not fixed absolute thresholds.
-- Growth adjustment and intrinsic-value methods (DCF, Graham number,
-  peer-implied value) contribute where inputs are available.
-- A weighted composite produces `UNDERVALUED`, `FAIRLY_VALUED`, or `OVERVALUED`
-  with confidence and data-coverage reporting; missing evidence lowers coverage
-  instead of producing a confident call.
-
-The normative contract is
-[`openspec/specs/valuation-strategy/`](./openspec/specs/valuation-strategy/) and
-the related `valuation-*` capabilities. The historical refinement document
-predates the September 2026 rewrite and is retained for context only.
+The valuation strategy combines available relative, intrinsic-value, and growth
+signals using sector and peer context. Data availability affects coverage and
+confidence; the application does not rely on fixed universal ratio thresholds.
+See the [valuation strategy specification](./openspec/specs/valuation-strategy/spec.md)
+and related valuation capabilities for the normative behavior.
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Clone & setup
+### Backend
 
 ```bash
-git clone <repo-url> NSEApp
+git clone <repository-url>
 cd NSEApp
 
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python main.py
 ```
 
-### 2. Read the specs (15-20 min)
+The API is available at <http://localhost:8000>; interactive documentation is
+at <http://localhost:8000/docs>. Set `NSEAPP_MODE=demo` to use fixture data.
+Runtime settings are documented in [.env.example](./.env.example); copy it to
+`.env` to configure the local process. Do not commit secrets.
 
-1. [`openspec/specs/`](./openspec/specs/) — current behaviour (authoritative)
-2. [`openspec/README.md`](./openspec/README.md) — workflow, CLI, archive policy
-3. [`spec.md`](./spec.md) / [`plan.md`](./plan.md) — domain and architecture intent (frozen)
-4. [`openspec/legacy/`](./openspec/legacy/) — retired documents (historical only)
-
-### 3. Validate and run
+### Frontend
 
 ```bash
-openspec validate --all --strict --no-interactive
-python -m pytest
-python main.py                 # API at http://localhost:8000
-
 cd workspace/frontend
-npm ci && npm run dev          # SPA dev server
+npm ci
+npm run dev
 ```
 
-### 4. Start a change
+Vite prints the frontend URL. `VITE_API_BASE_URL` configures a separately
+hosted API; when empty, the frontend uses a same-origin `/api` URL.
 
-```bash
-openspec new change <change-name>
-# write proposal.md, tasks.md, and specs/<capability>/spec.md
+## API
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| `GET` | `/api/tickers` | Browse, filter, and paginate the bundled ticker catalog |
+| `GET` | `/api/tickers/search?q=SBIN` | Search tickers by symbol or company name |
+| `GET` | `/api/stocks/SBIN` | Retrieve stock, metrics, valuation, and news data |
+| `GET` | `/health` | Report dependency health |
+| `GET` | `/health/ready` | Check readiness against configured required dependencies |
+| `GET` | `/docs` | Open interactive API documentation |
+
+Stock requests accept an optional `exchange` parameter and an `include` list
+(`stock`, `metrics`, `valuation`, `news`). For example:
+
+```text
+/api/stocks/INFY?exchange=NSE&include=stock,metrics,valuation
 ```
+
+Ticker discovery uses the local catalog. Live market data depends on Yahoo
+Finance availability; check response warnings and freshness when interpreting
+results.
 
 ---
 
@@ -236,9 +227,9 @@ openspec new change <change-name>
 
 ### Configuration contract
 
-All runtime configuration is environment-driven (`env` > `.env` > safe defaults).
-Copy `.env.example` to `.env` and edit as needed. Secrets are never logged and
-`.env` is git-ignored.
+Runtime configuration is environment-driven (process environment > `.env` >
+safe defaults). Copy `.env.example` to `.env` and edit as needed. The local
+`.env` file is git-ignored; never commit secrets.
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
@@ -249,14 +240,15 @@ Copy `.env.example` to `.env` and edit as needed. Secrets are never logged and
 | `MONGODB_URI` | *(empty)* | MongoDB connection string (unset = not configured) |
 | `REDIS_URL` | *(empty)* | Redis connection string (unset = not configured) |
 | `INFLUXDB_URL` / `INFLUXDB_ORG` / `INFLUXDB_BUCKET` / `INFLUXDB_TOKEN` | *(empty)* | InfluxDB settings; optional in demo mode |
-| `APP_VERSION` / `GIT_COMMIT` / `BUILD_TIME` | *(empty)* | Non-secret build metadata surfaced by `/health` |
+| `APP_VERSION` / `GIT_COMMIT` / `BUILD_TIME` | `1.0.0` / empty / empty | Non-secret build metadata surfaced by `/health` |
 | `READINESS_REQUIRED_DEPS` | *(empty)* | Comma-separated deps (`mongodb`, `influxdb`, `redis`) that must be healthy for `/health/ready` |
 | `VITE_API_BASE_URL` | *(empty)* | Frontend API origin. **Empty = same-origin** (`/api/...`) |
 
 The backend boots and serves the ticker catalog and stock API even when no store
-is configured; only the optional stores degrade. Liveness is `GET /health`
-(always the process's own status); readiness is `GET /health/ready` (503 when a
-required dependency is unhealthy).
+The ticker catalog works without a database. `GET /health` reports dependency
+status, while `GET /health/ready` reports readiness against any dependencies
+listed in `READINESS_REQUIRED_DEPS`.
+## API Example
 
 ### Local full stack (Docker)
 
@@ -265,7 +257,7 @@ cp .env.example .env          # optional overrides
 docker compose up --build     # api + web + mongo + redis (health-gated start)
 
 # optional time-series store
-docker compose --profile influx up
+docker compose --profile influx up --build
 
 docker compose down           # stop, keep data volumes
 docker compose down -v        # stop and DELETE stored data (deliberate reset)
@@ -324,37 +316,9 @@ To serve the SPA from a CDN/static host and the API elsewhere:
 
 ## 📊 Valuation Assessment Example
 
-**Request**:
-```json
-GET /api/stocks/TCS
-```
-
-**Response** (undervalued):
-```json
-{
-  "ticker": "TCS",
-  "company_name": "Tata Consultancy Services",
-  "valuation": {
-    "score": "UNDERVALUED",
-    "confidence": 0.92,
-    "metrics": {
-      "pe_ratio": 12.5,
-      "pe_alignment": 100,
-      "pb_ratio": 0.8,
-      "pb_alignment": 100,
-      "pcf": 4.2,
-      "pcf_alignment": 100,
-      "debt": "2.1B",
-      "debt_alignment": 100
-    },
-    "reasoning": "All 4 metrics align: P/E (12.5 < 15), P/B (0.8 < 1.0), P/CF (4.2 < 5), Debt (2.1B < 5B). Confidence: 100% alignment - 5% freshness = 95%. Last updated 2 min ago.",
-    "last_updated": "2025-05-03T14:32:00Z"
-  },
-  "news": [
-    {"headline": "TCS Q4 profit beats estimates", "source": "Reuters", "published": "2025-05-01"}
-  ]
-}
-```
+Query `GET /api/stocks/TCS` for the current response schema. Use the generated
+API documentation at <http://localhost:8000/docs> rather than relying on a
+sample payload that may not reflect the available data or current model.
 
 ---
 
@@ -374,7 +338,7 @@ See [plan.md](./plan.md#1-architectural-decision-records) for full details:
 
 ## 📅 Implementation Timeline
 
-**Phase 0 MVP: 8-12 weeks**
+**Historical Phase 0 estimate; not the current project schedule.**
 
 | Weeks | Epic | Focus |
 |-------|------|-------|
@@ -390,45 +354,17 @@ See [tasks.md](./tasks.md) for detailed story breakdown with effort estimates.
 
 ## 🧪 Testing Strategy
 
-**Test Pyramid** (70% unit / 20% integration / 10% E2E):
+The test suite includes unit, integration, and BDD tests. The commands below
+match the current CI gates; [tests.md](./tests.md) is a frozen historical strategy.
 
-```
-        E2E
-       /   \
-      / API  \
-     /________\
-    /           \
-   / Integration \
-  /_______________\
- /                   \
-/   Unit (TDD)        \
-/_____________________\
-```
-
-Example BDD scenario (from [tests.md](./tests.md)):
-
-```gherkin
-Feature: Stock Valuation
-  Scenario: Query undervalued stock - all metrics align
-    Given a stock TCS with metrics
-      | metric | value |
-      | pe    | 12.5  |
-      | pb    | 0.8   |
-      | pcf   | 4.2   |
-      | debt  | 2.1B  |
-    When I request valuation
-    Then score is UNDERVALUED
-    And confidence >= 90%
-    And reasoning explains all 4 metrics
-```
-
-Run tests during implementation:
+Run the backend tests and required coverage gate from the repository root:
 ```bash
-pytest tests/unit/            # Unit tests
-pytest tests/integration/     # Integration tests  
-behave tests/features/        # BDD scenarios
-locust -f tests/load/         # Load testing
+python -m pytest --cov=src --cov-report=term-missing --cov-fail-under=85
 ```
+
+Run frontend tests and build from `workspace/frontend` with `npm test -- --run`
+and `npm run build`. Validate specifications with
+`openspec validate --all --strict --no-interactive`.
 
 ---
 
@@ -443,7 +379,7 @@ NSEApp/
 ├── PHASE4-VALIDATION-CHECKLIST.md     (historical validation checklist)
 │
 ├── openspec/
-│   ├── specs/                          (authoritative capability specs, 27)
+│   ├── specs/                          (authoritative capability specs)
 │   ├── changes/                        (active changes + archive/)
 │   ├── legacy/                         (retired, non-authoritative)
 │   └── README.md                       (workflow and CLI)
@@ -453,7 +389,7 @@ NSEApp/
 │   ├── valuation_context/
 │   └── news_context/
 │
-├── tests/                              (1,335 backend tests)
+├── tests/                              (backend tests)
 │   ├── unit/
 │   └── integration/
 │
@@ -528,21 +464,8 @@ delta instead.
 
 ---
 
-## ✅ Validation Status
+## Validation
 
-| Component | Status |
-|-----------|--------|
-| Capability specs | ✅ 27 capabilities, strict-valid |
-| OpenSpec changes | ✅ 1 active (`harden-live-data-pipeline`) |
-| Backend tests | ✅ 1,335 passing |
-| Backend coverage | ✅ 87% (gate: 85%) |
-| Frontend tests | ✅ 16 passing |
-| CI gates | ✅ specs, coverage, frontend tests |
-
-**Status**: Implemented and governed. See `openspec/changes/` for active work.
-
----
-
-**Last Updated**: 2026-11-14  
-**Governance baseline**: `constitution-v0.2.0`  
-**Specification**: [`openspec/specs/`](./openspec/specs/)
+CI validates OpenSpec, runs the backend coverage gate, and checks the frontend
+with lint, tests, and a production build. See the [Testing Strategy](#-testing-strategy)
+section for the local commands; current results are reported by CI.

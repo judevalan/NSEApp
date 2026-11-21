@@ -39,6 +39,8 @@ from src.valuation_context.repository import (
 from src.valuation_context.service import ValuationService
 from tests.unit.valuation_context.conftest import make_metrics
 
+pytestmark = pytest.mark.spec("valuation-strategy")
+
 # ===========================================================================
 # Helpers
 # ===========================================================================

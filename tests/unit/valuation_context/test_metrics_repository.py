@@ -17,6 +17,8 @@ from src.valuation_context.repository import (
 )
 from tests.unit.valuation_context.conftest import make_metrics
 
+pytestmark = pytest.mark.spec("metrics-repository")
+
 # ===========================================================================
 # MetricsRepository ABC
 # ===========================================================================

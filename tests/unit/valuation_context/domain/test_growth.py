@@ -18,6 +18,8 @@ from src.valuation_context.domain.growth import (
 )
 from src.valuation_context.domain.signals import PegSignal, SignalDirection
 
+pytestmark = pytest.mark.spec("growth-adjustment")
+
 
 def compute(**overrides) -> GrowthAdjustment:
     """A profitable issuer that clears the quality gate, with any input varied."""

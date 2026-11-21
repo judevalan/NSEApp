@@ -18,6 +18,8 @@ import pytest
 
 from src.valuation_context.domain.frozen import decimal
 
+pytestmark = pytest.mark.spec("valuation-strategy")
+
 CONTEXT = Path(__file__).resolve().parents[3] / "src" / "valuation_context"
 DOMAIN = CONTEXT / "domain"
 INFRASTRUCTURE = CONTEXT / "infrastructure"

@@ -10,6 +10,8 @@ import pytest
 
 from src.stock_context.domain import Exchange, Stock, Ticker
 
+pytestmark = pytest.mark.spec("stock-aggregate")
+
 
 class TestStockConstruction:
     """Test Stock aggregate construction."""

@@ -6,6 +6,8 @@ import pytest
 from decimal import Decimal
 from src.valuation_context.domain.metrics import PERatio, PBRatio, PriceToCashFlow, EPS, Debt
 
+pytestmark = pytest.mark.spec("financial-metrics")
+
 
 class TestPERatio:
     """Tests for Price-to-Earnings ratio value object."""

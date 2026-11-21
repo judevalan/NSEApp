@@ -14,6 +14,8 @@ from src.valuation_context.domain.market_environment import (
     SourcedValue,
 )
 
+pytestmark = pytest.mark.spec("market-environment")
+
 AS_OF = date(2026, 9, 27)
 
 

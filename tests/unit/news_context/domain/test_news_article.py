@@ -13,6 +13,8 @@ from src.news_context.domain.news_article import (
 )
 from src.stock_context.domain.ticker import Ticker
 
+pytestmark = pytest.mark.spec("news-context")
+
 
 class TestNewsArticleCreation:
     """Tests for NewsArticle creation and validation."""

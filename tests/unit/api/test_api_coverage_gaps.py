@@ -33,6 +33,8 @@ from src.api.health import (
 )
 from src.api.models import DependencyStatus
 
+pytestmark = pytest.mark.spec("rest-api-endpoint")
+
 
 # =============================================================================
 # TDD Phase 1: RED - Write Failing Tests (Define Expected Behavior)

@@ -14,6 +14,8 @@ from src.stock_context.domain.exceptions import (
 )
 from src.stock_context.factory import StockFactory
 
+pytestmark = pytest.mark.spec("stock-factory")
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

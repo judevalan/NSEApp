@@ -21,6 +21,8 @@ from src.valuation_context.infrastructure.market_environment_provider import (
     _resolve_from_environment,
 )
 
+pytestmark = pytest.mark.spec("market-environment")
+
 AS_OF = date(2026, 9, 27)
 
 

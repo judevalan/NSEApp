@@ -15,6 +15,8 @@ from src.valuation_context.domain.peer_group import (
     PeerGroup,
 )
 
+pytestmark = pytest.mark.spec("sector-benchmarking")
+
 
 def make_members(*tickers: str) -> tuple:
     return tuple(Peer(ticker_symbol=t, sector="Finance") for t in tickers)

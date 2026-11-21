@@ -30,6 +30,8 @@ from src.valuation_context.domain.weighting import (
     weight_signals,
 )
 
+pytestmark = pytest.mark.spec("valuation-weighting")
+
 D = Decimal
 
 BANDS = ScoreBands(D("0.30"), D("-0.30"))

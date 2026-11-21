@@ -5,6 +5,9 @@ Reference: openspec/changes/deploy-webapp/specs/deployment-configuration/spec.md
 
 from src.config import load_settings, parse_origins, SECRET_VARS
 
+import pytest
+pytestmark = pytest.mark.spec("deployment-configuration")
+
 
 class TestParseOrigins:
     def test_empty_is_no_origins_not_wildcard(self):

@@ -23,6 +23,8 @@ from src.valuation_context.infrastructure.sector_profile_registry import (
     FINANCIAL_SERVICES_PROFILE,
 )
 
+pytestmark = pytest.mark.spec("sector-benchmarking")
+
 
 def make_profile(**overrides) -> SectorValuationProfile:
     """A valid profile, with any field overridable for a focused test."""

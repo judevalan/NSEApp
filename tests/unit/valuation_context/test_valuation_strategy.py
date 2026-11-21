@@ -55,6 +55,8 @@ from src.valuation_context.infrastructure.sector_profile_registry import (
     SectorProfileRegistry,
 )
 
+pytestmark = pytest.mark.spec("valuation-strategy")
+
 # ===========================================================================
 # Builders
 # ===========================================================================

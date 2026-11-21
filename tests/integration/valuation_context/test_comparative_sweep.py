@@ -50,6 +50,8 @@ from src.valuation_context.infrastructure.sector_profile_registry import (
 from src.valuation_context.repository import InMemoryMetricsRepository
 from src.valuation_context.service import ValuationService
 
+pytestmark = pytest.mark.spec("valuation-assessment")
+
 NOW = datetime(2026, 9, 27, tzinfo=timezone.utc)
 
 # Ticker, company, sector, and the metrics that make it interesting. The

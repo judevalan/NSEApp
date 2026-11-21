@@ -19,6 +19,8 @@ from src.valuation_context.domain.signals import (
     peer_samples,
 )
 
+pytestmark = pytest.mark.spec("financial-metrics")
+
 
 class TestLeverageScenarios:
     def test_identical_leverage_on_different_sized_companies_scores_identically(self):

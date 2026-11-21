@@ -21,6 +21,8 @@ from src.valuation_context.domain.metrics import Debt, EPS, PBRatio, PERatio
 from src.valuation_context.domain.peer_group import Peer, PeerFundamentals, PeerGroup
 from src.stock_context.domain.ticker import Ticker
 
+pytestmark = pytest.mark.spec("stock-query-service")
+
 
 def _stock(ticker="SBIN", sector="Finance", market_cap=50000000000):
     return Mock(

@@ -12,6 +12,8 @@ from src.news_context.background_job import (
 from src.stock_context.domain.ticker import Ticker
 from src.news_context.service import BatchFetchResult, FetchResult
 
+pytestmark = pytest.mark.spec("news-context")
+
 
 class TestNewsFetcherJob:
     """Tests for NewsFetcherJob."""

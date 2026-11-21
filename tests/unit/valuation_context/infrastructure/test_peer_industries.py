@@ -10,6 +10,8 @@ from src.valuation_context.infrastructure.peer_industries import (
     IndustryIndex,
 )
 
+pytestmark = pytest.mark.spec("sector-benchmarking")
+
 
 class TestIndustryIndex:
     def test_looks_up_a_ticker_case_insensitively(self):

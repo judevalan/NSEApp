@@ -7,6 +7,8 @@ import pytest
 
 from src.stock_context.domain import Ticker
 
+pytestmark = pytest.mark.spec("stock-aggregate")
+
 
 class TestTickerConstruction:
     """Test Ticker value object construction and validation."""

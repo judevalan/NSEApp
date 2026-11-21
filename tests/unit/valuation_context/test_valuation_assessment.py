@@ -34,6 +34,8 @@ from src.valuation_context.domain.weighting import (
     weight_signals,
 )
 
+pytestmark = pytest.mark.spec("valuation-assessment")
+
 D = Decimal
 
 # ===========================================================================

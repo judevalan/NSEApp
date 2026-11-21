@@ -18,6 +18,8 @@ from src.valuation_context.domain.signals import (
     sorted_decimals,
 )
 
+pytestmark = pytest.mark.spec("valuation-strategy")
+
 # A peer distribution with a real spread, so every statistic is meaningful.
 PEERS = sorted_decimals([10, 12, 15, 20, 25, 30])
 PEER_MEDIAN = Decimal("17.5")

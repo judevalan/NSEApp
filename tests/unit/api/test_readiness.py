@@ -13,6 +13,9 @@ from src.api.health import readiness
 from src.api.models import DependencyStatus
 from src.api.routes import router
 
+import pytest
+pytestmark = pytest.mark.spec("health-check-endpoint")
+
 
 def _app() -> FastAPI:
     app = FastAPI()

@@ -23,6 +23,9 @@ from src.valuation_context.repository import InMemoryMetricsRepository
 from src.valuation_context.service import ValuationService
 from tests.unit.valuation_context.conftest import make_metrics
 
+import pytest
+pytestmark = pytest.mark.spec("valuation-strategy")
+
 # The thresholds the previous contract was built on. Kept here as a list of
 # things that must not reappear, not as a specification. Only the distinctive
 # ones are checked: "15" and "1.0" are substrings of ordinary weights like

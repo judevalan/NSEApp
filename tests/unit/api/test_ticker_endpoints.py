@@ -18,6 +18,8 @@ from src.api.ticker_catalog import TickerCatalog
 from src.api.models import TickerListResponse
 from src.api.routes import router
 
+pytestmark = pytest.mark.spec("ticker-catalog")
+
 
 def _catalog():
     return TickerCatalog()  # explicitly no MongoDB / no network

@@ -13,6 +13,8 @@ from src.stock_context.domain.ticker import Ticker
 from src.stock_context.domain.exchange import Exchange
 from src.stock_context.infrastructure.fake_repository import FakeStockRepository
 
+pytestmark = pytest.mark.spec("stock-query-service")
+
 
 @pytest.fixture
 def repository():

@@ -13,6 +13,8 @@ from src.news_context.infrastructure.yahoo_finance_news_adapter import (
 )
 from src.stock_context.domain.ticker import Ticker
 
+pytestmark = pytest.mark.spec("news-context")
+
 
 class TestYahooFinanceNewsAdapter:
     """Tests for YahooFinanceNewsAdapter."""

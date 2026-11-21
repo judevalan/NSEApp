@@ -23,6 +23,8 @@ from src.valuation_context.domain.metrics import (
 # Re-use the shared make_metrics helper from conftest
 from tests.unit.valuation_context.conftest import make_metrics
 
+pytestmark = pytest.mark.spec("financial-metrics")
+
 # ===========================================================================
 # MetricTimestamp
 # ===========================================================================

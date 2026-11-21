@@ -23,6 +23,8 @@ from src.api.models import (
 from src.stock_context.domain.ticker import Ticker
 from src.stock_context.domain.exchange import Exchange
 
+pytestmark = pytest.mark.spec("rest-api-endpoint")
+
 
 @pytest.fixture
 def app():
