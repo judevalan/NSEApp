@@ -106,7 +106,7 @@ export function TickerSearchBox({
       }}
     >
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" aria-hidden="true" />
         <input
           type="text"
           role="combobox"
@@ -128,10 +128,10 @@ export function TickerSearchBox({
             setActiveIndex(-1);
           }}
           onKeyDown={handleKeyDown}
-          className="w-full pl-10 pr-24 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          className="w-full pl-11 pr-24 py-3.5 bg-white border border-border-strong rounded-xl text-[15px] text-ink-900 placeholder:text-ink-400 shadow-[var(--shadow-card)] focus:ring-4 focus:ring-brand-600/10 focus:border-brand-600 transition-shadow"
         />
         <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-          {loading && <Loader2 className="w-4 h-4 text-gray-400 animate-spin" aria-hidden />}
+          {loading && <Loader2 className="w-4 h-4 text-ink-400 animate-spin" aria-hidden="true" />}
           {value && (
             <button
               type="button"
@@ -141,7 +141,7 @@ export function TickerSearchBox({
                 setOpen(true);
                 setActiveIndex(-1);
               }}
-              className="text-gray-400 hover:text-gray-600"
+              className="p-1 rounded-md text-ink-400 hover:text-ink-700 hover:bg-gray-100"
             >
               <X className="w-4 h-4" />
             </button>
@@ -150,22 +150,22 @@ export function TickerSearchBox({
       </div>
 
       {showList && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-20 overflow-hidden">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-border rounded-xl shadow-[var(--shadow-lift)] z-20 overflow-hidden">
           {isQueryEmpty && (
-            <div className="flex items-center justify-between px-4 py-2 border-b border-gray-100 text-xs text-gray-500">
-              <span className="flex items-center gap-1">
-                <Clock className="w-3 h-3" /> Recent searches
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-border text-xs text-ink-500 bg-surface-alt">
+              <span className="flex items-center gap-1.5 font-medium">
+                <Clock className="w-3.5 h-3.5" aria-hidden="true" /> Recent searches
               </span>
               <button
                 type="button"
                 onClick={clear}
-                className="text-blue-600 hover:underline"
+                className="text-brand-600 hover:text-brand-700 font-medium"
               >
                 Clear
               </button>
             </div>
           )}
-          <ul id={listId} role="listbox" aria-label="Ticker suggestions" className="max-h-80 overflow-auto">
+          <ul id={listId} role="listbox" aria-label="Ticker suggestions" className="max-h-80 overflow-auto py-1">
             {options.map((option, index) => (
               <li
                 key={option.id}
@@ -175,24 +175,27 @@ export function TickerSearchBox({
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => selectOption(option)}
-                className={`px-4 py-2 cursor-pointer flex justify-between items-center gap-3 ${
-                  index === activeIndex ? 'bg-blue-50' : 'hover:bg-gray-50'
+                className={`mx-1 px-3 py-2.5 rounded-lg cursor-pointer flex justify-between items-center gap-3 transition-colors ${
+                  index === activeIndex ? 'bg-brand-50 text-ink-900' : 'hover:bg-gray-50'
                 }`}
               >
                 {option.kind === 'suggestion' ? (
                   <>
                     <span className="min-w-0">
-                      <span className="block font-medium text-gray-900">
+                      <span className="block font-semibold text-ink-900 text-sm">
                         <Highlight text={option.ticker} query={value} />
                       </span>
-                      <span className="block text-sm text-gray-500 truncate">
+                      <span className="block text-sm text-ink-500 truncate">
                         <Highlight text={option.companyName} query={value} />
                       </span>
                     </span>
-                    <span className="text-xs text-gray-400 shrink-0">{option.exchange}</span>
+                    <span className="text-[11px] font-medium text-ink-400 shrink-0 px-2 py-0.5 rounded bg-gray-100">{option.exchange}</span>
                   </>
                 ) : (
-                  <span className="text-sm text-gray-700">{option.query}</span>
+                  <span className="flex items-center gap-2 text-sm text-ink-700">
+                    <Clock className="w-3.5 h-3.5 text-ink-400" aria-hidden="true" />
+                    {option.query}
+                  </span>
                 )}
               </li>
             ))}

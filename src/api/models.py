@@ -186,3 +186,47 @@ class ReadinessResponse(BaseModel):
     ready: bool
     dependencies: Dict[str, str] = Field(default_factory=dict)
     blocking: List[str] = Field(default_factory=list)
+
+
+class MarketIndex(BaseModel):
+    """A single market benchmark (e.g. NIFTY 50)."""
+
+    symbol: str
+    name: str
+    value: Optional[float] = None
+    previous_close: Optional[float] = None
+    change: Optional[float] = None
+    change_pct: Optional[float] = None
+    currency: str = "INR"
+    as_of: Optional[str] = None
+    source: str = "yahoo_finance"
+
+
+class MarketIndicesResponse(BaseModel):
+    """Response model for /api/market/indices."""
+
+    indices: List[MarketIndex] = Field(default_factory=list)
+    as_of: Optional[str] = None
+    warnings: List[str] = Field(default_factory=list)
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "indices": [
+                    {
+                        "symbol": "^NSEI",
+                        "name": "NIFTY 50",
+                        "value": 24512.3,
+                        "previous_close": 24380.1,
+                        "change": 132.2,
+                        "change_pct": 0.54,
+                        "currency": "INR",
+                        "as_of": "2026-12-12T09:58:00Z",
+                        "source": "yahoo_finance",
+                    }
+                ],
+                "as_of": "2026-12-12T09:58:00Z",
+                "warnings": [],
+            }
+        }
+    )

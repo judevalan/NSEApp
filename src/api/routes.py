@@ -19,6 +19,7 @@ from src.api.models import (
     ReadinessResponse,
     TickerSuggestion,
     TickerListResponse,
+    MarketIndicesResponse,
 )
 from src.api.dependencies import get_stock_query_service
 from src.api.health import (
@@ -30,6 +31,7 @@ from src.api.health import (
     check_yahoo_finance,
 )
 from src.api.ticker_catalog import TickerCatalog
+from src.api.market_indices import get_market_indices
 from src.config import get_settings
 
 
@@ -370,3 +372,22 @@ def get_health_ready() -> ReadinessResponse:
             },
         )
     return ReadinessResponse(ready=True, dependencies=statuses, blocking=blocking)
+
+
+@router.get(
+    "/api/market/indices",
+    response_model=MarketIndicesResponse,
+    tags=["Market"],
+    summary="Market benchmarks (NIFTY 50, NIFTY BANK, SENSEX, INDIA VIX)",
+)
+def get_market_indices_endpoint() -> MarketIndicesResponse:
+    """Current benchmarks with real-time prices from Yahoo Finance.
+
+    - Always returns 200 OK. Per-benchmark failures are omitted and listed
+      in ``warnings``; no 5xx is ever returned.
+    - Demo mode (``NSEAPP_MODE=demo``) serves deterministic static data
+      with ``source: "demo"`` and zero network calls.
+    - 60-second TTL cache inside ``YahooFinanceClient`` protects against
+      rate limits.
+    """
+    return get_market_indices()

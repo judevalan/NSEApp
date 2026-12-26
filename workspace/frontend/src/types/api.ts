@@ -120,6 +120,24 @@ export interface TickerListResponse {
   total_pages: number;
 }
 
+export interface MarketIndex {
+  symbol: string;
+  name: string;
+  value: number | null;
+  previous_close: number | null;
+  change: number | null;
+  change_pct: number | null;
+  currency: string;
+  as_of: string | null;
+  source: string;
+}
+
+export interface MarketIndicesResponse {
+  indices: MarketIndex[];
+  as_of: string | null;
+  warnings: string[];
+}
+
 export type TickerSort = 'ticker' | 'relevance';
 
 export type ValuationScore = 'UNDERVALUED' | 'FAIRLY_VALUED' | 'OVERVALUED' | null;

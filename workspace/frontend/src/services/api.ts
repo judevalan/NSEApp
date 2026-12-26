@@ -4,6 +4,7 @@ import type {
   TickerListResponse,
   TickerSort,
   TickerSuggestion,
+  MarketIndicesResponse,
 } from '../types/api';
 import { API_BASE_URL } from '../config';
 
@@ -106,6 +107,15 @@ export async function listSectors(signal?: AbortSignal): Promise<string[]> {
 
 export async function getHealth() {
   const response = await api.get('/health');
+  return response.data;
+}
+
+export async function getMarketIndices(
+  params: { signal?: AbortSignal } = {}
+): Promise<MarketIndicesResponse> {
+  const response = await api.get<MarketIndicesResponse>('/api/market/indices', {
+    params,
+  });
   return response.data;
 }
 

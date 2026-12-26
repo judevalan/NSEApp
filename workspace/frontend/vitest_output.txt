@@ -1,0 +1,25 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/Jude/Codex/NSEApp/workspace/frontend[39m
+
+ [32mΓ£ô[39m src/__tests__/useTickerSearch.test.ts[2m > [22museTickerSearch[2m > [22mdoes not call the API for an empty query[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/useTickerSearch.test.ts[2m > [22museTickerSearch[2m > [22mdebounces input and only requests the latest query[32m 10[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/useTickerSearch.test.ts[2m > [22museTickerSearch[2m > [22mdoes not fire a request before the debounce window elapses[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/useTickerSearch.test.ts[2m > [22museTickerSearch[2m > [22maborts the in-flight request when input changes[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mrenders from the URL parameters[32m 90[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mupdates the URL and refetches when the sector filter changes[32m 149[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mupdates the URL and refetches when the sort order changes[32m 110[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/TickerSearchBox.test.tsx[2m > [22mTickerSearchBox[2m > [22mexposes the WAI-ARIA combobox pattern[33m 449[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mpaginates and reflects the page in the URL[32m 217[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mshows a loading state while the request is in flight[32m 9[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mshows an empty state with guidance when there are no results[32m 29[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mshows an error state with a working retry action[32m 80[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/SearchPage.test.tsx[2m > [22mSearchPage[2m > [22mnever renders a failed request as an empty result[32m 17[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/TickerSearchBox.test.tsx[2m > [22mTickerSearchBox[2m > [22mnavigates options with arrow keys and selects with Enter[33m 448[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/TickerSearchBox.test.tsx[2m > [22mTickerSearchBox[2m > [22mdismisses the list on Escape but keeps the typed text[33m 405[2mms[22m[39m
+ [32mΓ£ô[39m src/__tests__/TickerSearchBox.test.tsx[2m > [22mTickerSearchBox[2m > [22msubmits a typed query when no suggestion is active[32m 142[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 18:46:23
+[2m   Duration [22m 4.56s[2m (transform 239ms, setup 867ms, collect 1.33s, tests 2.18s, environment 3.67s, prepare 1.83s)[22m
+

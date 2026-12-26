@@ -61,6 +61,11 @@ CHART_URL = (
     "{ticker}?interval=1d&range=1d"
 )
 
+INDEX_CHART_URL = (
+    "https://query1.finance.yahoo.com/v8/finance/chart/"
+    "{ticker}?interval=1d&range=1mo"
+)
+
 DEFAULT_MODULES = (
     "summaryDetail,financialData,defaultKeyStatistics,price,assetProfile,"
     "earningsTrend"
@@ -243,6 +248,41 @@ class YahooFinanceClient:
             price=values.price or quote.price,
             currency=values.currency or quote.currency,
         )
+
+    def fetch_index_quote(self, symbol: str) -> Optional[QuoteResult]:
+        """Fetch an index quote (e.g. NIFTY 50, NIFTY BANK).
+
+        Reads the chart endpoint for metadata only (sector/industry not available).
+        Never raises: returns a degraded QuoteResult or None on total failure.
+        """
+        key = symbol.strip().upper()
+        cached = self._cache_get(key)
+        if cached is not None:
+            return cached
+
+        with self._lock:
+            cached = self._cache_get(key)
+            if cached is not None:
+                return cached
+
+            result = self._fetch_uncached_index(key)
+            self._cache_set(key, result)
+            return result
+
+    def _fetch_uncached_index(self, key: str) -> Optional[QuoteResult]:
+        payload = self._get_json(INDEX_CHART_URL.format(ticker=key))
+        if payload is None:
+            return None
+        try:
+            result_data = payload["chart"]["result"][0]
+        except (KeyError, IndexError, TypeError):
+            return None
+        values = _extract_chart_values(result_data.get("meta", {}) or {})
+        if values.price is None and values.company_name is None:
+            return None
+        quote = self._build_from_chart(key, result_data)
+        quote.values = values
+        return quote
 
     def check_health(self, timeout: float = 3.0) -> bool:
         """Return True when the chart endpoint answers for a known ticker."""
